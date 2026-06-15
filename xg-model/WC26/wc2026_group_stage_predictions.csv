@@ -1,0 +1,73 @@
+match_no,group,home_team,away_team,venue,p_home_win,p_draw,p_away_win,elo_diff,predicted_outcome,confidence
+1,A,Mexico,South Africa,Mexico City,0.794,0.159,0.047,332,Mexico,0.794
+2,A,South Korea,Czech Republic,Zapopan,0.388,0.308,0.304,29,South Korea,0.388
+3,B,Canada,Bosnia and Herzegovina,Toronto,0.722,0.199,0.079,245,Canada,0.722
+4,D,United States,Paraguay,Los Angeles,0.334,0.303,0.363,-95,Paraguay,0.363
+5,B,Qatar,Switzerland,Santa Clara,0.041,0.157,0.802,-475,Switzerland,0.802
+6,C,Brazil,Morocco,New Jersey,0.449,0.302,0.250,99,Brazil,0.449
+7,C,Haiti,Scotland,Foxborough,0.225,0.291,0.484,-142,Scotland,0.484
+8,D,Australia,Turkey,Vancouver,0.269,0.310,0.421,-108,Turkey,0.421
+9,E,Germany,Curaçao,Houston,0.822,0.142,0.036,473,Germany,0.822
+10,F,Netherlands,Japan,Arlington,0.386,0.318,0.296,-16,Netherlands,0.386
+11,E,Ivory Coast,Ecuador,Philadelphia,0.179,0.269,0.552,-169,Ecuador,0.552
+12,F,Sweden,Tunisia,Guadalupe,0.399,0.299,0.302,51,Sweden,0.399
+13,H,Spain,Cape Verde,Atlanta,0.872,0.110,0.018,539,Spain,0.872
+14,G,Belgium,Egypt,Seattle,0.585,0.258,0.157,195,Belgium,0.585
+15,H,Saudi Arabia,Uruguay,Miami,0.106,0.232,0.662,-302,Uruguay,0.662
+16,G,Iran,New Zealand,Los Angeles,0.667,0.224,0.109,243,Iran,0.667
+17,I,France,Senegal,New Jersey,0.601,0.255,0.144,195,France,0.601
+18,I,Iraq,Norway,Foxborough,0.122,0.241,0.637,-248,Norway,0.637
+19,J,Argentina,Algeria,Kansas City,0.672,0.226,0.103,282,Argentina,0.672
+20,J,Austria,Jordan,Santa Clara,0.587,0.247,0.166,186,Austria,0.587
+21,K,Portugal,DR Congo,Houston,0.682,0.227,0.092,284,Portugal,0.682
+22,L,England,Croatia,Arlington,0.522,0.279,0.199,83,England,0.522
+23,L,Ghana,Panama,Toronto,0.216,0.298,0.486,-186,Panama,0.486
+24,K,Uzbekistan,Colombia,Mexico City,0.135,0.252,0.613,-260,Colombia,0.613
+25,A,Czech Republic,South Africa,Atlanta,0.568,0.262,0.169,195,Czech Republic,0.568
+26,B,Switzerland,Bosnia and Herzegovina,Los Angeles,0.692,0.221,0.087,314,Switzerland,0.692
+27,B,Canada,Qatar,Vancouver,0.835,0.133,0.032,406,Canada,0.835
+28,A,Mexico,South Korea,Zapopan,0.625,0.241,0.134,108,Mexico,0.625
+29,D,United States,Australia,Seattle,0.372,0.299,0.329,-59,United States,0.372
+30,C,Scotland,Morocco,Foxborough,0.189,0.279,0.532,-166,Morocco,0.532
+31,C,Brazil,Haiti,Philadelphia,0.754,0.188,0.058,408,Brazil,0.754
+32,D,Turkey,Paraguay,Santa Clara,0.426,0.294,0.281,72,Turkey,0.426
+33,F,Netherlands,Sweden,Houston,0.639,0.243,0.117,198,Netherlands,0.639
+34,E,Germany,Ivory Coast,Toronto,0.543,0.274,0.183,168,Germany,0.543
+35,E,Ecuador,Curaçao,Kansas City,0.836,0.134,0.030,474,Ecuador,0.836
+36,F,Tunisia,Japan,Guadalupe,0.130,0.266,0.604,-265,Japan,0.604
+37,H,Spain,Saudi Arabia,Atlanta,0.867,0.114,0.020,538,Spain,0.867
+38,G,Belgium,Iran,Los Angeles,0.495,0.285,0.221,107,Belgium,0.495
+39,H,Uruguay,Cape Verde,Miami,0.698,0.218,0.084,302,Uruguay,0.698
+40,G,New Zealand,Egypt,Vancouver,0.175,0.283,0.542,-154,Egypt,0.542
+41,J,Argentina,Austria,Arlington,0.680,0.225,0.095,264,Argentina,0.680
+42,I,France,Iraq,Philadelphia,0.755,0.185,0.060,384,France,0.755
+43,I,Norway,Senegal,Toronto,0.474,0.294,0.231,59,Norway,0.474
+44,J,Jordan,Algeria,Santa Clara,0.168,0.287,0.545,-168,Algeria,0.545
+45,K,Portugal,Uzbekistan,Houston,0.649,0.236,0.115,249,Portugal,0.649
+46,L,England,Ghana,Foxborough,0.808,0.151,0.041,434,England,0.808
+47,L,Panama,Croatia,Foxborough,0.189,0.277,0.533,-165,Croatia,0.533
+48,K,Colombia,DR Congo,Zapopan,0.673,0.233,0.095,296,Colombia,0.673
+49,B,Switzerland,Canada,Vancouver,0.331,0.322,0.347,69,Canada,0.347
+50,B,Bosnia and Herzegovina,Qatar,Seattle,0.555,0.270,0.175,161,Bosnia and Herzegovina,0.555
+51,C,Morocco,Haiti,Atlanta,0.695,0.216,0.089,308,Morocco,0.695
+52,C,Scotland,Brazil,Miami,0.133,0.247,0.620,-265,Brazil,0.620
+53,A,South Africa,South Korea,Guadalupe,0.168,0.273,0.559,-224,South Korea,0.559
+54,A,Czech Republic,Mexico,Mexico City,0.133,0.257,0.610,-137,Mexico,0.610
+55,E,Curaçao,Ivory Coast,Philadelphia,0.095,0.234,0.671,-305,Ivory Coast,0.671
+56,E,Ecuador,Germany,New Jersey,0.396,0.310,0.294,1,Ecuador,0.396
+57,F,Tunisia,Netherlands,Kansas City,0.116,0.241,0.643,-249,Netherlands,0.643
+58,F,Japan,Sweden,Arlington,0.622,0.242,0.137,214,Japan,0.622
+59,D,Turkey,United States,Los Angeles,0.455,0.291,0.253,167,Turkey,0.455
+60,D,Paraguay,Australia,Santa Clara,0.401,0.299,0.300,36,Paraguay,0.401
+61,I,Norway,France,Foxborough,0.244,0.300,0.457,-136,France,0.457
+62,I,Senegal,Iraq,Toronto,0.559,0.271,0.170,189,Senegal,0.559
+63,H,Cape Verde,Saudi Arabia,Houston,0.346,0.301,0.353,0,Saudi Arabia,0.353
+64,H,Uruguay,Spain,Zapopan,0.118,0.243,0.639,-237,Spain,0.639
+65,G,New Zealand,Belgium,Vancouver,0.068,0.209,0.722,-349,Belgium,0.722
+66,G,Egypt,Iran,Seattle,0.276,0.302,0.422,-88,Iran,0.422
+67,L,Panama,England,New Jersey,0.099,0.228,0.672,-248,England,0.672
+68,L,Croatia,Ghana,Philadelphia,0.706,0.208,0.086,351,Croatia,0.706
+69,K,Colombia,Portugal,Miami,0.353,0.308,0.339,12,Colombia,0.353
+70,K,DR Congo,Uzbekistan,Atlanta,0.320,0.294,0.386,-36,Uzbekistan,0.386
+71,J,Algeria,Austria,Kansas City,0.375,0.310,0.315,-18,Algeria,0.375
+72,J,Jordan,Argentina,Arlington,0.040,0.172,0.787,-450,Argentina,0.787

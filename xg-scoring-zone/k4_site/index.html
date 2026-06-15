@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K4.0 xG World Cup Dashboards</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #0e1117; color: #e2e8f0;
+  min-height: 100vh; padding: 40px 20px;
+}
+h1 {
+  font-size: 2.5rem; font-weight: 700; text-align: center;
+  margin-bottom: 8px; background: linear-gradient(135deg, #22c55e, #3b82f6);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+h2 { font-size: 1.1rem; font-weight: 400; text-align: center; color: #94a3b8; margin-bottom: 30px; }
+.stats {
+  display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.stat-box {
+  background: #1a1d29; border: 1px solid #2d3748; border-radius: 12px;
+  padding: 20px 30px; text-align: center; min-width: 160px;
+}
+.stat-box .value { font-size: 2rem; font-weight: 700; color: #22c55e; }
+.stat-box .label { font-size: 0.8rem; color: #94a3b8; margin-top: 4px; }
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px; max-width: 1200px; margin: 0 auto;
+}
+.card {
+  background: #1a1d29; border: 1px solid #2d3748; border-radius: 10px;
+  padding: 16px; text-decoration: none; color: #e2e8f0;
+  transition: all 0.2s; cursor: pointer; display: block;
+}
+.card:hover { border-color: #3b82f6; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(59,130,246,0.2); }
+.card .flag { font-size: 2rem; margin-bottom: 8px; display: block; }
+.card .name { font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; }
+.card .meta { font-size: 0.75rem; color: #94a3b8; }
+.card .badge {
+  display: inline-block; padding: 2px 8px; border-radius: 4px;
+  font-size: 0.7rem; font-weight: 600; margin-top: 6px;
+}
+.badge.over { background: rgba(34,197,94,0.2); color: #22c55e; }
+.badge.under { background: rgba(239,68,68,0.2); color: #ef4444; }
+.footer {
+  text-align: center; margin-top: 50px; padding: 30px;
+  color: #64748b; font-size: 0.8rem; border-top: 1px solid #1e293b;
+}
+.footer a { color: #3b82f6; }
+</style>
+</head>
+<body>
+<h1>K4.0 xG World Cup Dashboards</h1>
+<h2>CNN Spatial Encoder + LightGBM + Post-Shot PSxG + Per-Shot SHAP | StatsBomb Open Data</h2>
+
+<div class="stats">
+  <div class="stat-box"><div class="value">31</div><div class="label">Nations</div></div>
+  <div class="stat-box"><div class="value">1,535</div><div class="label">Real Shots</div></div>
+  <div class="stat-box"><div class="value">0.783</div><div class="label">Pre-Shot AUC</div></div>
+  <div class="stat-box"><div class="value">0.907</div><div class="label">Post-Shot AUC</div></div>
+  <div class="stat-box"><div class="value">32</div><div class="label">CNN Features</div></div>
+</div>
+
+
+<div style="text-align:center; margin-bottom:25px;">
+  <a href="goal_frames/" style="display:inline-block; margin:0 10px; padding:8px 20px; background:#1a1d29; border:1px solid #2d3748; border-radius:8px; color:#3b82f6; text-decoration:none; font-size:0.9rem;">🎯 Goal Frame Heatmaps</a>
+  <a href="radars/" style="display:inline-block; margin:0 10px; padding:8px 20px; background:#1a1d29; border:1px solid #2d3748; border-radius:8px; color:#ff5b3b; text-decoration:none; font-size:0.9rem;">🕸️ Player Radars</a>
+</div>
+
+<div class="grid" id="nationGrid"></div>
+
+<div class="footer">
+  <p>Built with StatsBomb Open Data (FIFA World Cup 2022) | Model: LightGBM + CNN Spatial Encoder</p>
+  <p>Hover over any shot dot to see xG, PSxG, minute, and top-3 SHAP feature explanations</p>
+  <p style="margin-top:10px;">Architecture: K4.0 | <a href="https://github.com/statsbomb/open-data">Data Source</a></p>
+</div>
+
+<script>
+const nations = [
+  {name:"Argentina",flag:"🇦🇷",shots:83,goals:23,xg:20.9,gxG:"+2.09"},
+  {name:"Australia",flag:"🇦🇺",shots:28,goals:4,xg:3.8,gxG:"+0.20"},
+  {name:"Belgium",flag:"🇧🇪",shots:39,goals:4,xg:6.4,gxG:"-2.40"},
+  {name:"Brazil",flag:"🇧🇷",shots:89,goals:11,xg:15.9,gxG:"-4.95"},
+  {name:"Cameroon",flag:"🇨🇲",shots:21,goals:4,xg:3.3,gxG:"+0.70"},
+  {name:"Canada",flag:"🇨🇦",shots:31,goals:2,xg:4.7,gxG:"-2.69"},
+  {name:"Croatia",flag:"🇭🇷",shots:44,goals:8,xg:7.4,gxG:"+0.60"},
+  {name:"Denmark",flag:"🇩🇰",shots:37,goals:1,xg:3.5,gxG:"-2.47"},
+  {name:"Ecuador",flag:"🇪🇨",shots:20,goals:4,xg:3.2,gxG:"+0.80"},
+  {name:"England",flag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",shots:68,goals:13,xg:10.1,gxG:"+2.93"},
+  {name:"France",flag:"🇫🇷",shots:73,goals:16,xg:20.2,gxG:"-4.23"},
+  {name:"Germany",flag:"🇩🇪",shots:72,goals:6,xg:9.0,gxG:"-3.04"},
+  {name:"Ghana",flag:"🇬🇭",shots:22,goals:3,xg:3.1,gxG:"-0.10"},
+  {name:"Iran",flag:"🇮🇷",shots:16,goals:1,xg:2.0,gxG:"-1.00"},
+  {name:"Japan",flag:"🇯🇵",shots:33,goals:5,xg:4.2,gxG:"+0.80"},
+  {name:"Mexico",flag:"🇲🇽",shots:29,goals:2,xg:3.8,gxG:"-1.80"},
+  {name:"Morocco",flag:"🇲🇦",shots:37,goals:6,xg:5.4,gxG:"+0.60"},
+  {name:"Netherlands",flag:"🇳🇱",shots:56,goals:10,xg:8.6,gxG:"+1.39"},
+  {name:"Poland",flag:"🇵🇱",shots:25,goals:3,xg:3.8,gxG:"-0.80"},
+  {name:"Portugal",flag:"🇵🇹",shots:56,goals:12,xg:10.0,gxG:"+1.99"},
+  {name:"Qatar",flag:"🇶🇦",shots:18,goals:1,xg:2.1,gxG:"-1.10"},
+  {name:"Saudi Arabia",flag:"🇸🇦",shots:18,goals:3,xg:2.5,gxG:"+0.50"},
+  {name:"Senegal",flag:"🇸🇳",shots:28,goals:5,xg:5.0,gxG:"+0.00"},
+  {name:"Serbia",flag:"🇷🇸",shots:30,goals:5,xg:5.3,gxG:"-0.30"},
+  {name:"South Korea",flag:"🇰🇷",shots:29,goals:5,xg:4.3,gxG:"+0.70"},
+  {name:"Spain",flag:"🇪🇸",shots:54,goals:9,xg:9.1,gxG:"-0.10"},
+  {name:"Switzerland",flag:"🇨🇭",shots:33,goals:7,xg:6.4,gxG:"+0.65"},
+  {name:"Tunisia",flag:"🇹🇳",shots:21,goals:1,xg:2.2,gxG:"-1.20"},
+  {name:"United States",flag:"🇺🇸",shots:24,goals:3,xg:3.7,gxG:"-0.70"},
+  {name:"Uruguay",flag:"🇺🇾",shots:32,goals:2,xg:3.6,gxG:"-1.60"},
+  {name:"Wales",flag:"🏴󠁧󠁢󠁷󠁬󠁳󠁿",shots:23,goals:1,xg:1.4,gxG:"-0.43"},
+];
+
+const grid = document.getElementById('nationGrid');
+nations.sort((a,b) => parseFloat(b.gxG) - parseFloat(a.gxG));
+nations.forEach(n => {
+  const over = parseFloat(n.gxG) >= 0;
+  const card = document.createElement('a');
+  card.className = 'card';
+  card.href = n.name.replace(/ /g,'_') + '.html';
+  card.innerHTML = `
+    <span class="flag">${n.flag}</span>
+    <div class="name">${n.name}</div>
+    <div class="meta">${n.shots} shots | ${n.goals}G vs ${n.xg.toFixed(1)}xG</div>
+    <span class="badge ${over?'over':'under'}">${n.gxG}</span>
+  `;
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>

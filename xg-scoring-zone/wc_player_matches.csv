@@ -1,0 +1,170 @@
+country,wc_player,position,matched_player,match_score
+England,Harry Kane,FW,Harry Kane,100.0
+England,Bukayo Saka,FW,Bukayo Saka,100.0
+England,Phil Foden,MF,Phil Foden,100.0
+England,Jack Grealish,MF,Jack Grealish,100.0
+England,Declan Rice,MF,Declan Rice,100.0
+England,Jude Bellingham,FW,Jude Bellingham,100.0
+England,Trent Alexander-Arnold,FW,Trent Alexander-Arnold,100.0
+England,Marcus Rashford,MF,Marcus Rashford,100.0
+England,Cole Palmer,MF,Cole Palmer,100.0
+England,Bukayo Grealish,MF,Bukayo Grealish,100.0
+England,Harry Saka,MF,Harry Saka,100.0
+England,Jack Kane,MF,Jack Kane,100.0
+England,Phil Bellingham,MF,Phil Bellingham,100.0
+France,Kylian Mbappe,FW,Kylian Mbappe,100.0
+France,Ousmane Dembele,FW,Declan Sane,61.53846153846154
+France,Antoine Griezmann,MF,Antoine Griezmann,50.0
+France,Eduardo Camavinga,MF,Eduardo Camavinga,50.0
+France,Aurelien Tchouameni,MF,Aurelien Tchouameni,50.0
+France,Dayot Upamecano,FW,Dayot Upamecano,50.0
+France,Ibrahima Konate,FW,Ibrahima Konate,50.0
+France,Randal Kolo Muani,MF,Randal Kolo Muani,50.0
+France,Kylian Sane,MF,Kylian Sane,100.0
+France,Nicolas Jackson,MF,Nicolas Jackson,100.0
+France,Christopher Nkunku,MF,Christopher Nkunku,100.0
+Germany,Jamal Musiala,FW,Jamal Musiala,100.0
+Germany,Florian Wirtz,FW,Florian Wirtz,100.0
+Germany,Kai Havertz,MF,Kai Havertz,50.0
+Germany,Leroy Sane,MF,Leroy Sane,100.0
+Germany,Serge Gnabry,MF,Serge Gnabry,100.0
+Germany,Thomas Muller,FW,Thomas Palmer,76.92307692307692
+Germany,Ilkay Gundogan,FW,Ilkay Gundogan,50.0
+Germany,Joshua Kimmich,MF,Joshua Kimmich,50.0
+Germany,Niclas Fullkrug,MF,Nicolas Lukaku,68.96551724137932
+Germany,Jamal Sane,MF,Jamal Sane,100.0
+Germany,Florian Havertz,MF,Florian Wirtz,78.57142857142857
+Germany,Thomas Gnabry,MF,Thomas Gnabry,100.0
+Spain,Pedri,FW,Pedri Sane,66.66666666666667
+Spain,Gavi,FW,Gavi Mane,61.53846153846154
+Spain,Ferran Torres,MF,Trent Fernandes,64.28571428571428
+Spain,Lamine Yamal,MF,Jamal Haaland,64.0
+Spain,Dani Olmo,MF,Granit Ronaldo,60.86956521739131
+Spain,Alvaro Morata,FW,Alvaro Morata,50.0
+Spain,Rodri,FW,Rodri,50.0
+Spain,Fabian Ruiz,MF,Florian Rice,60.86956521739131
+Spain,Mikel Oyarzabal,MF,Mikel Oyarzabal,50.0
+Spain,Pedri Gonzalez,MF,Pedri Gonzalez,100.0
+Spain,Gavi Lopez,MF,Gavi Lopez,100.0
+Brazil,Vinicius Junior,FW,Vinicius Junior,100.0
+Brazil,Rodrygo,FW,Rodrygo Mane,73.6842105263158
+Brazil,Raphinha,MF,Raphinha,50.0
+Brazil,Endrick,MF,Bernardo Rice,60.0
+Brazil,Gabriel Martinelli,MF,Gabriel Martinez,88.23529411764706
+Brazil,Bruno Guimaraes,FW,Bruno Mane,72.0
+Brazil,Lucas Paqueta,FW,Lucas Paqueta,50.0
+Brazil,Gabriel Jesus,MF,Gabriel Jesus,100.0
+Brazil,Richarlison,MF,Son Rice,63.1578947368421
+Brazil,Vinicius Goes,MF,Vinicius Goes,100.0
+Brazil,Gabriel Jesus Junior,MF,Gabriel Junior,82.35294117647058
+Argentina,Lionel Messi,FW,Lionel Messi,100.0
+Argentina,Lautaro Martinez,FW,Lautaro Martinez,100.0
+Argentina,Julian Alvarez,MF,Kylian Gonzalez,62.06896551724138
+Argentina,Angel Di Maria,MF,Martin Mane,64.0
+Argentina,Alexis Mac Allister,MF,Alexander Mane,60.60606060606061
+Argentina,Enzo Fernandez,FW,Bruno Fernandes,75.86206896551724
+Argentina,Rodrigo De Paul,FW,Rodrygo Palmer,68.96551724137932
+Argentina,Nicolas Otamendi,MF,Nicolas Osimhen,77.41935483870968
+Argentina,Lisandro Martinez,MF,Kylian Martinez,81.25
+Argentina,Lautaro Gonzalez,MF,Lautaro Gonzalez,100.0
+Argentina,Julian Martinez,MF,Kylian Martinez,86.66666666666667
+Portugal,Cristiano Ronaldo,FW,Cristiano Ronaldo,100.0
+Portugal,Bruno Fernandes,FW,Bruno Fernandes,100.0
+Portugal,Bernardo Silva,MF,Bernardo Silva,100.0
+Portugal,Joao Felix,MF,Joao Felix,50.0
+Portugal,Rafael Leao,MF,Rafael Leao,100.0
+Portugal,Ruben Dias,FW,Trent Isak,60.0
+Portugal,Joao Cancelo,FW,Joao Cancelo,50.0
+Portugal,Diogo Jota,MF,Diogo Jota,50.0
+Portugal,Cristiano Silva,MF,Cristiano Silva,100.0
+Portugal,Bruno Ronaldo,MF,Bruno Ronaldo,100.0
+Portugal,Bernardo Fernandes,MF,Bernardo Fernandes,100.0
+Netherlands,Cody Gakpo,FW,Cody Gakpo,50.0
+Netherlands,Memphis Depay,FW,Memphis Depay,50.0
+Netherlands,Frenkie de Jong,MF,Frenkie de Jong,100.0
+Netherlands,Virgil van Dijk,MF,Virgil van Dijk,50.0
+Netherlands,Steven Bergwijn,MF,Steven Bergwijn,50.0
+Netherlands,Xavi Simons,FW,Son Xhaka,60.0
+Netherlands,Donyell Malen,FW,Lionel Mane,66.66666666666667
+Netherlands,Wout Weghorst,MF,Wout Weghorst,50.0
+Netherlands,Cody de Jong,MF,Cole de Jong,83.33333333333334
+Netherlands,Frenkie Gakpo,MF,Frenkie Leao,80.0
+Italy,Federico Chiesa,FW,Pedri Isak,64.0
+Italy,Gianluca Scamacca,FW,Gianluca Scamacca,50.0
+Italy,Lorenzo Pellegrini,MF,Pedri Lopez,62.06896551724138
+Italy,Nicolo Barella,MF,Nicolas Bellingham,68.75
+Italy,Ciro Immobile,MF,Ciro Immobile,50.0
+Italy,Giacomo Raspadori,FW,Giacomo Raspadori,50.0
+Italy,Mateo Retegui,FW,Trent Mane,60.86956521739131
+Italy,Jorginho,MF,Jorginho,50.0
+Italy,Federico Barella,MF,Pedri Bellingham,62.5
+Italy,Lorenzo Chiesa,MF,Cristiano Lopez,62.06896551724138
+Belgium,Romelu Lukaku,FW,Romelu Lukaku,100.0
+Belgium,Kevin De Bruyne,FW,Kevin De Bruyne,100.0
+Belgium,Leandro Trossard,MF,Alexander Ronaldo,66.66666666666667
+Belgium,Jeremy Doku,MF,Jeremy Doku,50.0
+Belgium,Charles De Ketelaere,MF,Charles De Ketelaere,50.0
+Belgium,Youri Tielemans,FW,Youri Tielemans,50.0
+Belgium,Amadou Onana,FW,Amadou Onana,50.0
+Belgium,Johan Bakayoko,MF,Bukayo Osimhen,64.28571428571428
+Belgium,Romelu De Bruyne,MF,Romelu De Bruyne,100.0
+Belgium,Kevin Lukaku,MF,Kevin Lukaku,100.0
+Uruguay,Darwin Nunez,FW,Martin Nkunku,64.0
+Uruguay,Federico Valverde,FW,Federico Valverde,50.0
+Uruguay,Rodrigo Bentancur,MF,Rodrygo Benzema,68.75
+Uruguay,Luis Suarez,MF,Luis Suarez,50.0
+Uruguay,Facundo Pellistri,MF,Facundo Pellistri,50.0
+Uruguay,Maximiliano Araujo,FW,Maximiliano Araujo,50.0
+Uruguay,Giorgian de Arrascaeta,FW,Giorgian de Arrascaeta,50.0
+Uruguay,Darwin Valverde,MF,Martin Palmer,64.28571428571428
+Uruguay,Federico Nunez,MF,Federico Nunez,50.0
+Croatia,Luka Modric,FW,Pedri Lukaku,69.56521739130434
+Croatia,Mateo Kovacic,FW,Kevin Mane,60.86956521739131
+Croatia,Marcelo Brozovic,MF,Marcelo Brozovic,50.0
+Croatia,Ivan Perisic,MF,Pedri Isak,63.63636363636363
+Croatia,Andrej Kramaric,MF,Karim Kane,64.0
+Croatia,Mario Pasalic,FW,Martin Salah,64.0
+Croatia,Nikola Vlasic,FW,Nicolas Rice,64.0
+Croatia,Josko Gvardiol,MF,Gabriel Jackson,62.06896551724138
+Croatia,Luka Kovacic,MF,Kevin Lukaku,66.66666666666667
+Croatia,Mateo Modric,MF,Pedri Mane,63.63636363636363
+USA,Christian Pulisic,FW,Cristiano Rice,70.96774193548387
+USA,Giovanni Reyna,FW,Giovanni Reyna,50.0
+USA,Weston McKennie,MF,Son Mane,60.86956521739131
+USA,Tyler Adams,MF,Tyler Adams,50.0
+USA,Timothy Weah,MF,Timothy Weah,50.0
+USA,Folarin Balogun,FW,Folarin Balogun,50.0
+USA,Ricardo Pepi,FW,Pedri Ronaldo,64.0
+USA,Brenden Aaronson,MF,Brenden Aaronson,50.0
+USA,Christian Weah,MF,Cristiano Leao,78.57142857142857
+USA,Timothy Pulisic,MF,Timothy Pulisic,50.0
+Mexico,Edson Alvarez,FW,Son Gonzalez,64.0
+Mexico,Hirving Lozano,FW,Erling Leao,64.0
+Mexico,Santiago Gimenez,MF,Sadio Osimhen,62.06896551724138
+Mexico,Raul Jimenez,MF,Rafael Osimhen,61.53846153846154
+Mexico,Jesus Gallardo,MF,Bernardo Jesus,71.42857142857143
+Mexico,Luis Chavez,FW,Luis Chavez,50.0
+Mexico,Uriel Antuna,FW,Granit Rice,60.86956521739131
+Mexico,Henry Martin,MF,Martin Gnabry,80.0
+Mexico,Edson Gimenez,MF,Edson Gimenez,50.0
+Mexico,Hirving Jimenez,MF,Erling Osimhen,62.06896551724138
+Morocco,Achraf Hakimi,FW,Achraf Hakimi,50.0
+Morocco,Youssef En-Nesyri,FW,Youssef En-Nesyri,50.0
+Morocco,Sofyan Amrabat,MF,Sofyan Amrabat,50.0
+Morocco,Hakim Ziyech,MF,Hakim Ziyech,50.0
+Morocco,Noussair Mazraoui,MF,Noussair Mazraoui,50.0
+Morocco,Azzedine Ounahi,FW,Azzedine Ounahi,50.0
+Morocco,Yassine Bounou,FW,Bruno Sane,66.66666666666667
+Morocco,Selim Amallah,MF,Jamal Osimhen,61.53846153846154
+Morocco,Achraf Ziyech,MF,Achraf Ziyech,50.0
+Morocco,Hakim En-Nesyri,MF,Karim Fernandes,62.06896551724138
+Japan,Kaoru Mitoma,FW,Thomas Lukaku,64.0
+Japan,Takefusa Kubo,FW,Takefusa Kubo,50.0
+Japan,Daichi Kamada,MF,Daichi Kamada,50.0
+Japan,Wataru Endo,MF,Wataru Endo,50.0
+Japan,Takumi Minamino,MF,Takumi Minamino,50.0
+Japan,Ritsu Doan,FW,Ritsu Doan,50.0
+Japan,Ayase Ueda,FW,Ayase Ueda,50.0
+Japan,Hiroki Sakai,MF,Phil Saka,66.66666666666667
+Japan,Kaoru Kubo,MF,Kaoru Kubo,50.0
+Japan,Takefusa Mitoma,MF,Takefusa Mitoma,50.0

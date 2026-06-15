@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.local
+dist/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+*.joblib
+raw_shots.csv
+shots_features.csv

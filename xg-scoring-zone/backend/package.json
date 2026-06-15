@@ -1,0 +1,21 @@
+{
+  "name": "wc26-scoring-zone-api",
+  "version": "1.0.0",
+  "description": "WC26 ScoringZone backend — xG analytics + live match data",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "seed": "node src/db/seed.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.50.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "node-cron": "^3.0.3",
+    "socket.io": "^4.8.1",
+    "undici": "^7.10.0"
+  }
+}

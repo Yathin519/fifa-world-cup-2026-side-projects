@@ -1,0 +1,17 @@
+{
+    "services":  [
+                     {
+                         "buildCommand":  "cd backend \u0026\u0026 go build -o main .",
+                         "name":  "backend",
+                         "startCommand":  "cd backend \u0026\u0026 ./main",
+                         "rootDirectory":  "backend"
+                     },
+                     {
+                         "buildCommand":  "cd frontend \u0026\u0026 npm install \u0026\u0026 npm run build",
+                         "name":  "frontend",
+                         "startCommand":  "cd frontend \u0026\u0026 npm run start",
+                         "rootDirectory":  "frontend"
+                     }
+                 ],
+    "":  "https://railway.app/railway.schema.json"
+}

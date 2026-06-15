@@ -1,0 +1,31 @@
+# Node
+node_modules/
+dist/
+.env
+.env.local
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Large raw data (reproducible via download_statsbomb.py)
+ml/data/raw/
+ml/data/processed/
+ml/data/training_dataset.csv
+
+# Keep model artifacts (needed for ML service startup)
+!ml/models/
+!ml/reports/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.dockerenv
+
+# Frontend build
+frontend/dist/

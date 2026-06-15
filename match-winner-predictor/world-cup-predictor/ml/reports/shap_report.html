@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SHAP Report — World Cup Predictor</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; color: #222; }
+    h1 { border-bottom: 2px solid #333; padding-bottom: 8px; }
+    h2 { color: #444; margin-top: 32px; }
+    table { border-collapse: collapse; width: 100%; }
+    th { background: #f5f5f5; padding: 8px 12px; text-align: left; font-size: 13px; }
+    tr:hover { background: #fafafa; }
+    .prob-bar { display: flex; gap: 8px; margin-top: 8px; }
+    .prob-item { flex: 1; background: #f0f0f0; border-radius: 4px; padding: 8px; text-align: center; font-size: 13px; }
+    .prob-item.winner { background: #d4edda; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>SHAP Report — World Cup Predictor</h1>
+
+  <h2>Sample Prediction</h2>
+  <p>Predicted: <strong>Home Win</strong></p>
+  <div class="prob-bar">
+    <div class="prob-item winner">Home Win<br><strong>69.3%</strong></div>
+    <div class="prob-item ">Draw<br><strong>14.6%</strong></div>
+    <div class="prob-item ">Away Win<br><strong>16.0%</strong></div>
+  </div>
+
+  <h2>Top Factors (This Prediction)</h2>
+  <ul><li style="margin:6px 0"><span style="color:#2ecc71;font-weight:bold">▲</span> goal_diff_diff: <code>+0.3987</code></li><li style="margin:6px 0"><span style="color:#2ecc71;font-weight:bold">▲</span> away_avg_wins: <code>+0.2268</code></li><li style="margin:6px 0"><span style="color:#2ecc71;font-weight:bold">▲</span> away_form_score: <code>+0.1891</code></li><li style="margin:6px 0"><span style="color:#e74c3c;font-weight:bold">▼</span> away_avg_goals_for: <code>-0.1230</code></li><li style="margin:6px 0"><span style="color:#2ecc71;font-weight:bold">▲</span> home_goal_diff: <code>+0.0961</code></li></ul>
+
+  <h2>Global Feature Importance (Mean |SHAP|)</h2>
+  <table>
+    <thead><tr><th>Feature</th><th>Importance</th><th>Value</th></tr></thead>
+    <tbody>
+        <tr>
+          <td style="padding:6px 12px;font-family:monospace;font-size:13px">goal_diff_diff</td>
+          <td style="padding:6px 12px">
+            <div style="background:#4a90d9;height:16px;width:100.0%;border-radius:2px"></div>
+          </td>
+          <td style="padding:6px 12px;text-align:right;font-size:13px">0.2322</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;font-family:monospace;font-size:13px">away_avg_goals_for</td>
+          <td style="padding:6px 12px">
+            <div style="background:#4a90d9;height:16px;width:32.9%;border-radius:2px"></div>
+          </td>
+          <td style="padding:6px 12px;text-align:right;font-size:13px">0.0765</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;font-family:monospace;font-size:13px">home_goal_diff</td>
+          <td style="padding:6px 12px">
+            <div style="background:#4a90d9;height:16px;width:27.0%;border-radius:2px"></div>
+          </td>
+          <td style="padding:6px 12px;text-align:right;font-size:13px">0.0626</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;font-family:monospace;font-size:13px">form_diff</td>
+          <td style="padding:6px 12px">
+            <div style="background:#4a90d9;height:16px;width:25.4%;border-radius:2px"></div>
+          </td>
+          <td style="padding:6px 12px;text-align:right;font-size:13px">0.0589</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;font-family:monospace;font-size:13px">home_avg_goals_for</td>
+          <td style="padding:6px 12px">
+            <div style="background:#4a90d9;height:16px;width:25.2%;border-radius:2px"></div>
+          </td>
+          <td style="padding:6px 12px;text-align:right;font-size:13px">0.0585</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;font-family:monospace;font-size:13px">defense_diff</td>
+          <td style="padding:6px 12px">
+            <div style="background:#4a90d9;height:16px;width:22.1%;border-radius:2px"></div>
+          </td>
+          <td style="padding:6px 12px;text-align:right;font-size:13px">0.0513</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;font-family:monospace;font-size:13px">away_goal_diff</td>
+          <td style="padding:6px 12px">
+            <div style="background:#4a90d9;height:16px;width:22.0%;border-radius:2px"></div>
+          </td>
+          <td style="padding:6px 12px;text-align:right;font-size:13px">0.0510</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;font-family:monospace;font-size:13px">home_avg_goals_against</td>
+          <td style="padding:6px 12px">
+            <div style="background:#4a90d9;height:16px;width:16.1%;border-radius:2px"></div>
+          </td>
+          <td style="padding:6px 12px;text-align:right;font-size:13px">0.0373</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;font-family:monospace;font-size:13px">away_avg_losses</td>
+          <td style="padding:6px 12px">
+            <div style="background:#4a90d9;height:16px;width:15.0%;border-radius:2px"></div>
+          </td>
+          <td style="padding:6px 12px;text-align:right;font-size:13px">0.0348</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;font-family:monospace;font-size:13px">home_avg_draws</td>
+          <td style="padding:6px 12px">
+            <div style="background:#4a90d9;height:16px;width:14.6%;border-radius:2px"></div>
+          </td>
+          <td style="padding:6px 12px;text-align:right;font-size:13px">0.0340</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;font-family:monospace;font-size:13px">home_avg_losses</td>
+          <td style="padding:6px 12px">
+            <div style="background:#4a90d9;height:16px;width:14.1%;border-radius:2px"></div>
+          </td>
+          <td style="padding:6px 12px;text-align:right;font-size:13px">0.0327</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;font-family:monospace;font-size:13px">away_avg_goals_against</td>
+          <td style="padding:6px 12px">
+            <div style="background:#4a90d9;height:16px;width:13.1%;border-radius:2px"></div>
+          </td>
+          <td style="padding:6px 12px;text-align:right;font-size:13px">0.0305</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;font-family:monospace;font-size:13px">home_form_score</td>
+          <td style="padding:6px 12px">
+            <div style="background:#4a90d9;height:16px;width:12.6%;border-radius:2px"></div>
+          </td>
+          <td style="padding:6px 12px;text-align:right;font-size:13px">0.0292</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;font-family:monospace;font-size:13px">away_form_score</td>
+          <td style="padding:6px 12px">
+            <div style="background:#4a90d9;height:16px;width:11.7%;border-radius:2px"></div>
+          </td>
+          <td style="padding:6px 12px;text-align:right;font-size:13px">0.0272</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;font-family:monospace;font-size:13px">away_avg_draws</td>
+          <td style="padding:6px 12px">
+            <div style="background:#4a90d9;height:16px;width:11.3%;border-radius:2px"></div>
+          </td>
+          <td style="padding:6px 12px;text-align:right;font-size:13px">0.0263</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;font-family:monospace;font-size:13px">away_avg_wins</td>
+          <td style="padding:6px 12px">
+            <div style="background:#4a90d9;height:16px;width:10.1%;border-radius:2px"></div>
+          </td>
+          <td style="padding:6px 12px;text-align:right;font-size:13px">0.0234</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;font-family:monospace;font-size:13px">home_avg_wins</td>
+          <td style="padding:6px 12px">
+            <div style="background:#4a90d9;height:16px;width:9.5%;border-radius:2px"></div>
+          </td>
+          <td style="padding:6px 12px;text-align:right;font-size:13px">0.0220</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;font-family:monospace;font-size:13px">home_avg_sot</td>
+          <td style="padding:6px 12px">
+            <div style="background:#4a90d9;height:16px;width:8.9%;border-radius:2px"></div>
+          </td>
+          <td style="padding:6px 12px;text-align:right;font-size:13px">0.0207</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;font-family:monospace;font-size:13px">shots_diff</td>
+          <td style="padding:6px 12px">
+            <div style="background:#4a90d9;height:16px;width:6.0%;border-radius:2px"></div>
+          </td>
+          <td style="padding:6px 12px;text-align:right;font-size:13px">0.0140</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;font-family:monospace;font-size:13px">away_avg_xg</td>
+          <td style="padding:6px 12px">
+            <div style="background:#4a90d9;height:16px;width:5.5%;border-radius:2px"></div>
+          </td>
+          <td style="padding:6px 12px;text-align:right;font-size:13px">0.0128</td>
+        </tr></tbody>
+  </table>
+
+  <p style="color:#888;font-size:12px;margin-top:40px">
+    Generated by World Cup Predictor ML Pipeline • SHAP values from XGBoost TreeExplainer
+  </p>
+</body>
+</html>

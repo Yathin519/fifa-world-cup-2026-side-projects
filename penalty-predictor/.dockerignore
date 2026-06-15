@@ -1,0 +1,12 @@
+__pycache__
+*.pyc
+*.pyo
+.git
+.gitignore
+*.md
+docs/
+data/generate_dataset.py
+models/train_models.py
+Penalty-Predictor_BACKUP/
+*.log
+.env

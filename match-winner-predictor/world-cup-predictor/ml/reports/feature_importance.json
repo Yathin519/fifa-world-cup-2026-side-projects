@@ -1,0 +1,82 @@
+[
+  {
+    "feature": "goal_diff_diff",
+    "mean_abs_shap": 0.2321814000606537
+  },
+  {
+    "feature": "away_avg_goals_for",
+    "mean_abs_shap": 0.07648269087076187
+  },
+  {
+    "feature": "home_goal_diff",
+    "mean_abs_shap": 0.06260941177606583
+  },
+  {
+    "feature": "form_diff",
+    "mean_abs_shap": 0.05887755751609802
+  },
+  {
+    "feature": "home_avg_goals_for",
+    "mean_abs_shap": 0.05848793685436249
+  },
+  {
+    "feature": "defense_diff",
+    "mean_abs_shap": 0.051313310861587524
+  },
+  {
+    "feature": "away_goal_diff",
+    "mean_abs_shap": 0.05104125663638115
+  },
+  {
+    "feature": "home_avg_goals_against",
+    "mean_abs_shap": 0.037279531359672546
+  },
+  {
+    "feature": "away_avg_losses",
+    "mean_abs_shap": 0.03483692184090614
+  },
+  {
+    "feature": "home_avg_draws",
+    "mean_abs_shap": 0.03395288810133934
+  },
+  {
+    "feature": "home_avg_losses",
+    "mean_abs_shap": 0.03273100405931473
+  },
+  {
+    "feature": "away_avg_goals_against",
+    "mean_abs_shap": 0.030480798333883286
+  },
+  {
+    "feature": "home_form_score",
+    "mean_abs_shap": 0.029228610917925835
+  },
+  {
+    "feature": "away_form_score",
+    "mean_abs_shap": 0.027207717299461365
+  },
+  {
+    "feature": "away_avg_draws",
+    "mean_abs_shap": 0.02632615715265274
+  },
+  {
+    "feature": "away_avg_wins",
+    "mean_abs_shap": 0.023418180644512177
+  },
+  {
+    "feature": "home_avg_wins",
+    "mean_abs_shap": 0.02200082503259182
+  },
+  {
+    "feature": "home_avg_sot",
+    "mean_abs_shap": 0.020714925602078438
+  },
+  {
+    "feature": "shots_diff",
+    "mean_abs_shap": 0.014030791819095612
+  },
+  {
+    "feature": "away_avg_xg",
+    "mean_abs_shap": 0.012829416431486607
+  }
+]

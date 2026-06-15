@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: predictions
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: "postgresql://user:password@postgres:5432/predictions"
+      JWT_SECRET: "dev-secret-change-in-prod"
+      PREDICTION_HASH_SECRET: "dev-hash-secret-change-in-prod"
+      NODE_ENV: production
+      PORT: 3001
+      ML_SERVICE_URL: "http://ml:3002"
+    ports:
+      - "3001:3001"
+    depends_on:
+      - postgres
+      - ml
+
+  ml:
+    build: ./ml
+    ports:
+      - "3002:3002"
+    volumes:
+      - ./ml/models:/app/models
+      - ./ml/reports:/app/reports
+    environment:
+      ML_PORT: "3002"
+
+volumes:
+  postgres_data:

@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.local
+__pycache__/
+*.pyc
+*.go.out
+backend/main
+backend/backend.exe
+dist/
+build/
+.next/
+.venv/
+postgres_data/
+.DS_Store
+*.log

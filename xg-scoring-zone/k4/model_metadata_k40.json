@@ -1,0 +1,21 @@
+{
+  "version": "K4.0",
+  "date": "2025-06-10",
+  "source": "StatsBomb Open Data (FIFA World Cup 2022)",
+  "stamp": "REAL",
+  "n_shots": 1535,
+  "pre_shot_auc": 0.7825859749811507,
+  "post_shot_auc": 0.9070374789400816,
+  "statsbomb_auc": 0.824566606500108,
+  "features": 44,
+  "architecture": "CNN Spatial Encoder + LightGBM Tabular + Post-shot PSxG + Per-shot SHAP",
+  "innovations": [
+    "Convolutional spatial encoder over freeze-frame pitch grids",
+    "Per-shot SHAP explanations on hover",
+    "Post-shot PSxG with end_location placement features",
+    "Finishing quality metric (PSxG - xG)",
+    "Interactive Plotly HTML dashboards",
+    "GroupKFold by match_id (no data leakage)"
+  ],
+  "cv": "GroupKFold by match_id (honest, no leakage)"
+}

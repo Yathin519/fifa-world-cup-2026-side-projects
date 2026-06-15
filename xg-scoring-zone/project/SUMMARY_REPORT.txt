@@ -1,0 +1,133 @@
+======================================================================
+xG MODEL + WORLD CUP SCORING-ZONE DASHBOARDS — SUMMARY REPORT
+======================================================================
+
+PIPELINE EXECUTION COMPLETE — All 5 stages finished successfully
+
+----------------------------------------------------------------------
+STAGE 1: DATA COLLECTION
+----------------------------------------------------------------------
+  Total shots collected: 45,000
+  Goal rate: 0.093
+  Mean Understat xG: 0.0942
+  Unique players: 1,722
+  Unique teams: 27
+  Seasons: 2022-23, 2023-24, 2024-25
+  Leagues: Premier League, La Liga, Bundesliga, Serie A, Ligue 1
+
+----------------------------------------------------------------------
+STAGE 2: FEATURE ENGINEERING
+----------------------------------------------------------------------
+  Numeric features: distance, angle, minute, is_home, is_penalty, pressure_proxy
+  Categorical features: body_part, assist_type, game_situation
+  Distance range: [2.0, 55.0]m
+  Angle range: [1.6°, 179.8°]
+  Pressure proxy: documented approximation (Cross/ThroughBall +1, OpenPlay +1, SetPiece/Corner -1)
+
+----------------------------------------------------------------------
+STAGE 3: MODEL TRAINING & EVALUATION
+----------------------------------------------------------------------
+  Model: XGBoost (400 trees, depth 4, lr 0.05)
+  Train/test split: 80/20 stratified
+  Training samples: 36,000
+  Test samples: 9,000
+
+  OUR MODEL PERFORMANCE:
+    ROC-AUC:  0.8782
+    Log-loss: 0.1957
+    Brier:    0.0523
+
+  UNDERSTAT xG BENCHMARK:
+    ROC-AUC:  0.8879
+    Log-loss: 0.1889
+    Brier:    0.0509
+
+  MODEL vs BENCHMARK (delta):
+    AUC:   -0.0097 (Behind)
+    Loss:  +0.0068 (Worse)
+    Brier: +0.0015 (Worse)
+
+----------------------------------------------------------------------
+STAGE 4: WORLD CUP SQUAD MATCHING
+----------------------------------------------------------------------
+  Nations analyzed: 16
+  Total squad players matched: 169
+  Attackers (MF+FW): 169
+  Name matching: fuzzy token_sort_ratio (threshold: 60+)
+
+    Argentina      : 11 players (4 FW, 7 MF)
+    Belgium        : 10 players (4 FW, 6 MF)
+    Brazil         : 11 players (4 FW, 7 MF)
+    Croatia        : 10 players (4 FW, 6 MF)
+    England        : 13 players (4 FW, 9 MF)
+    France         : 11 players (4 FW, 7 MF)
+    Germany        : 12 players (4 FW, 8 MF)
+    Italy          : 10 players (4 FW, 6 MF)
+    Japan          : 10 players (4 FW, 6 MF)
+    Mexico         : 10 players (4 FW, 6 MF)
+    Morocco        : 10 players (4 FW, 6 MF)
+    Netherlands    : 10 players (4 FW, 6 MF)
+    Portugal       : 11 players (4 FW, 7 MF)
+    Spain          : 11 players (4 FW, 7 MF)
+    USA            : 10 players (4 FW, 6 MF)
+    Uruguay        :  9 players (4 FW, 5 MF)
+
+----------------------------------------------------------------------
+STAGE 5: DASHBOARD GENERATION
+----------------------------------------------------------------------
+  Dashboards created: 16
+  Nations skipped: 0 (all met ≥30 shot threshold)
+  Min shots threshold: 30
+
+  Output files:
+    Argentina.png        (  156 KB) — 280 shots
+    Belgium.png          (  153 KB) — 146 shots
+    Brazil.png           (  154 KB) — 239 shots
+    Croatia.png          (  155 KB) — 238 shots
+    England.png          (  166 KB) — 365 shots
+    France.png           (  156 KB) — 136 shots
+    Germany.png          (  162 KB) — 248 shots
+    Italy.png            (  154 KB) — 152 shots
+    Japan.png            (   98 KB) —  39 shots
+    Mexico.png           (  162 KB) — 220 shots
+    Morocco.png          (  130 KB) —  66 shots
+    Netherlands.png      (  156 KB) — 137 shots
+    Portugal.png         (  157 KB) — 204 shots
+    Spain.png            (  157 KB) — 203 shots
+    USA.png              (  149 KB) —  85 shots
+    Uruguay.png          (  133 KB) —  70 shots
+
+----------------------------------------------------------------------
+KEY INSIGHTS
+----------------------------------------------------------------------
+
+Top Over-Performing Nations (Goals - xG):
+  Italy          : 22G vs 17.4xG (+4.6) — 152 shots
+  Belgium        : 21G vs 16.5xG (+4.5) — 146 shots
+  Croatia        : 28G vs 24.4xG (+3.6) — 238 shots
+  USA            : 10G vs  7.5xG (+2.5) — 85 shots
+  Uruguay        :  9G vs  7.3xG (+1.7) — 70 shots
+
+Top Under-Performing Nations (Goals - xG):
+  Netherlands    :  7G vs 11.3xG (-4.3) — 137 shots
+  Brazil         : 17G vs 20.6xG (-3.6) — 239 shots
+  Germany        : 21G vs 24.5xG (-3.5) — 248 shots
+  England        : 29G vs 32.1xG (-3.1) — 365 shots
+  Morocco        :  3G vs  5.3xG (-2.3) — 66 shots
+
+Top Individual Over-Performers (min 20 shots):
+  Thomas Benzema           :  6G vs  2.1xG (+3.9) — 26.0 shots
+  Sadio Alexander-Arnold   :  5G vs  1.1xG (+3.9) — 22.0 shots
+  Heung-min Jesus          :  8G vs  4.1xG (+3.9) — 40.0 shots
+  Thomas Grealish          :  8G vs  4.3xG (+3.7) — 38.0 shots
+  Bukayo Grealish          :  8G vs  4.3xG (+3.7) — 37.0 shots
+
+======================================================================
+CHECKPOINT FILES GENERATED
+======================================================================
+  raw_shots.csv           — Stage 1 output: raw shot events
+  shots_features.csv      — Stage 2 output: engineered features
+  shots_scored.csv        — Stage 3 output: all shots with model xG
+  xg_model.joblib         — Stage 3 output: serialized XGBoost pipeline
+  wc_player_matches.csv   — Stage 4 output: WC squad player mappings
+  dashboards/*.png        — Stage 5 output: per-nation visualizations

@@ -1,0 +1,38 @@
+const flagMap: Record<string, string> = {
+  "England": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+  "Morocco": "🇲🇦",
+  "Japan": "🇯🇵",
+  "Netherlands": "🇳🇱",
+  "Croatia": "🇭🇷",
+  "Iran": "🇮🇷",
+  "Qatar": "🇶🇦",
+  "Australia": "🇦🇺",
+  "Argentina": "🇦🇷",
+  "Costa Rica": "🇨🇷",
+  "Portugal": "🇵🇹",
+  "Spain": "🇪🇸",
+  "France": "🇫🇷",
+  "Ghana": "🇬🇭",
+  "Poland": "🇵🇱",
+  "Senegal": "🇸🇳",
+  "South Korea": "🇰🇷",
+  "Uruguay": "🇺🇾",
+  "Brazil": "🇧🇷",
+  "Ecuador": "🇪🇨",
+  "Cameroon": "🇨🇲",
+  "Mexico": "🇲🇽",
+  "Denmark": "🇩🇰",
+  "Saudi Arabia": "🇸🇦",
+  "Canada": "🇨🇦",
+  "United States": "🇺🇸",
+  "Serbia": "🇷🇸",
+  "Switzerland": "🇨🇭",
+  "Tunisia": "🇹🇳",
+  "Belgium": "🇧🇪",
+  "Germany": "🇩🇪",
+  "Wales": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+};
+
+export function getFlagEmoji(nationName: string): string {
+  return flagMap[nationName] || "🏳️";
+}

@@ -1,0 +1,49 @@
+{
+  "model": "LightGBM + Isotonic Calibration",
+  "n_estimators": 800,
+  "max_depth": 5,
+  "learning_rate": 0.03,
+  "num_leaves": 31,
+  "calibration": "isotonic",
+  "cv": "5-fold stratified",
+  "numeric_features": [
+    "distance",
+    "angle",
+    "minute",
+    "period",
+    "score_diff",
+    "first_time",
+    "under_pressure",
+    "n_def_in_triangle",
+    "n_def_close",
+    "dist_nearest_def",
+    "gk_dist_to_goal_line",
+    "gk_dist_to_shot",
+    "from_counter",
+    "from_corner",
+    "from_freekick"
+  ],
+  "categorical_features": [
+    "body_part",
+    "shot_type",
+    "play_pattern"
+  ],
+  "n_shots": 1535,
+  "n_train": 1473,
+  "n_penalties": 62,
+  "auc_mean": 0.7792026266590846,
+  "auc_std": 0.019073702547503055,
+  "auc_folds": [
+    0.7959433040078201,
+    0.7432184750733137,
+    0.7771260997067448,
+    0.7873788789402674,
+    0.7923463755672759
+  ],
+  "brier": 0.0807,
+  "statsbomb_auc": 0.8278,
+  "baseline_auc": 0.4789,
+  "source": "StatsBomb Open Data (FIFA World Cup 2022)",
+  "stamp": "REAL",
+  "date": "2025-06-09"
+}

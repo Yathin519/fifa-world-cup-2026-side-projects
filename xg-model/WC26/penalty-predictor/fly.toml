@@ -1,0 +1,56 @@
+# Fly.io config for the FastAPI backend
+# Docs: https://fly.io/docs/reference/configuration/
+#
+# Setup (one-time):
+#   fly auth login
+#   fly launch --no-deploy          # generates app name, write it below
+#   fly deploy
+#
+# The 93 MB model bundle needs at least 512 MB RAM.
+# shared-cpu-1x with 512 MB costs ~$2.18/mo (billed per second of usage).
+
+app = "penalty-predictor-api"        # replace with your app name from `fly launch`
+primary_region = "iad"               # Washington DC — change to closest region
+
+[build]
+  dockerfile = "api/Dockerfile"
+  # Build context is the project root so Dockerfile can reach ../models ../data
+  build-target = ""
+
+[env]
+  PORT = "8000"
+  PYTHONUNBUFFERED = "1"
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 8000
+  auto_stop_machines = true          # scales to zero when idle (saves cost)
+  auto_start_machines = true
+
+  [[services.ports]]
+    port = 80
+    handlers = ["http"]
+
+  [[services.ports]]
+    port = 443
+    handlers = ["tls", "http"]
+
+  [services.concurrency]
+    type = "requests"
+    hard_limit = 50
+    soft_limit = 25
+
+  [[services.http_checks]]
+    interval = "30s"
+    timeout = "10s"
+    grace_period = "30s"            # model load takes ~5-10s on cold start
+    path = "/api/health"
+    method = "GET"
+
+[vm]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1
+
+# Increase memory to 1024mb if you see OOM kills during model load.
+# fly scale memory 1024 --app penalty-predictor-api
