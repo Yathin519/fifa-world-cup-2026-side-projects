@@ -13,5 +13,5 @@ VALUES
   ('22222222-0000-0000-0000-000000000001', 'Portugal',   'Netherlands', NOW() + INTERVAL '2 days',  'SCHEDULED'),
   ('22222222-0000-0000-0000-000000000002', 'Italy',      'Uruguay',     NOW() + INTERVAL '3 days',  'SCHEDULED'),
   ('22222222-0000-0000-0000-000000000003', 'USA',        'Mexico',      NOW() + INTERVAL '4 days',  'SCHEDULED'),
-  ('22222222-0000-0000-0000-000000000004', 'Japan',      'Croatia',     NOW() + INTERVAL '5 days',  'SCHEDULED'),
-  ('22222222-0000-0000-0000-000000000005', 'Morocco',    'Senegal',     NOW() + INTERVAL '6 days',  'SCHEDULED');
+  ('22222222-0000-0000-0000-000000000004', 'Japan',      'South Korea', NOW() + INTERVAL '5 days',  'SCHEDULED'),
+  ('22222222-0000-0000-0000-000000000005', 'Colombia',   'Ecuador',     NOW() + INTERVAL '6 days',  'SCHEDULED');

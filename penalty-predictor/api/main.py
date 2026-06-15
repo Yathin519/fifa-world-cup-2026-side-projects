@@ -175,9 +175,90 @@ async def startup_event():
 
 def _set_fallbacks():
     global model_version, placement_zones, keeper_dives
+    global known_players, known_keepers
     model_version = "4.0.fallback"
     placement_zones = ["Low Left", "Low Center", "Low Right", "Mid Left", "Mid Center", "Mid Right", "High Left", "High Right"]
     keeper_dives = ["Dive Left", "Stay Center", "Dive Right"]
+
+    # 2026 World Cup squads fallback (when model bundle unavailable)
+    wc2026_players = [
+        # Argentina
+        "Lionel Messi", "Ángel Di María", "Nicolás Otamendi", "Gonzalo Montiel", "Cristian Romero", "Lisandro Martínez", "Julián Álvarez", "Alexis Mac Allister", "Enzo Fernández", "Rodrigo De Paul", "Lautaro Martínez", "Alejandro Garnacho",
+        # France
+        "Kylian Mbappé", "Aurélien Tchouaméni", "N'Golo Kanté", "Antonio Rudiger", "Jules Koundé", "Raphaël Varane", "Benjamin Pavard", "Theo Hernández", "Dani Carvajal", "Moussa Diaby", "David Alaba", "Grégory Vignal",
+        # Germany
+        "Manuel Neuer", "Serge Gnabry", "Jamal Musiala", "Antonio Rudiger", "Niklas Süle", "Mats Hummels", "Joshua Kimmich", "İlkay Gündoğan", "Leroy Sané", "Florian Wirtz", "Kai Havertz",
+        # Brazil
+        "Neymar Jr", "Vinícius Júnior", "Rodrygo", "Lucas Paquetá", "Casemiro", "Fabinho", "Fred", "Eder Militão", "Thiago Silva", "Marquinhos", "Alex Sandro", "Danilo",
+        # England
+        "Harry Kane", "James Maddison", "Declan Rice", "Jude Bellingham", "Harry Winks", "Kyle Walker", "John Stones", "Luke Shaw", "Bukayo Saka", "Phil Foden", "Jack Grealish", "Dominic Solanke",
+        # Spain
+        "Sergio Busquets", "Pedri", "Gavi", "Carlos Soler", "Ferran Torres", "Álvaro Morata", "Pablo Sarabia", "Jordi Alba", "Sergio Reguilón", "Pau Torres", "Eric García",
+        # Netherlands
+        "Virgil van Dijk", "Denzel Dumfries", "Memphis Depay", "Frenkie de Jong", "Xavi Simons", "Sergiño Dest", "Cody Gakpo", "Matthijs de Ligt", "Daley Blind", "Steven Bergwijn", "Steven Berghuis",
+        # Belgium
+        "Kevin De Bruyne", "Eden Hazard", "Thorgan Hazard", "Axel Witsel", "Youri Tielemans", "Romelu Lukaku", "Michy Batshuayi", "Jan Vertonghen", "Toby Alderweireld", "Dedryck Boyata", "Thomas Meunier",
+        # Portugal
+        "Cristiano Ronaldo", "Bruno Fernandes", "Bernardo Silva", "João Félix", "Diogo Jota", "Nuno Mendes", "João Cancelo", "Rúben Dias", "Pepe", "Rafael Leão",
+        # Mexico
+        "Hirving Lozano", "Raúl Jiménez", "Alexis Vega", "Edson Álvarez", "Carlos Rodríguez", "Hector Herrera", "Jorge Sánchez", "Néstor Araujo", "Julián Araujo", "Iván Morales",
+        # USA
+        "Gio Reyna", "Weston McKennie", "Sergiño Dest", "Tyler Adams", "Joe Scally", "Chris Richards", "Antonee Robinson", "Geoff Cameron", "Cristian Roldan",
+        # Other major teams
+        "Senegal", "Sadio Mané", "Ismaïla Sarr", "Pape Matar Sarr", "Cheikhou Kouyaté",
+        "Uruguay", "Edinson Cavani", "Federico Valverde", "Giorgian de Arrascaeta", "Lucas Torreira", "Diego Godín",
+        "Japan", "Takehiro Tomiyasu", "Yuto Nagatomo", "Shinji Kagawa", "Kaoru Mitoma", "Takumi Minamino",
+        "South Korea", "Son Heung-min", "Lee Kang-in", "Kim Min-jae", "Hwang In-beom",
+        "Colombia", "James Rodríguez", "Duván Zapata", "Juan Cuadrado", "Wilmar Barrios",
+        "Ecuador", "Enner Valencia", "Moisés Caicedo", "Alexander Dominguez", "Pervis Estupiñán",
+        "Australia", "Aaron Mooy", "Trent Sainsbury", "Harry Souttar", "Matt Ryan"
+    ]
+
+    wc2026_keepers = [
+        # Argentina
+        "Emiliano Martínez", "Juan Musso", "Franco Armani",
+        # France
+        "Hugo Lloris", "Alphonse Areola", "Steve Mandanda",
+        # Germany
+        "Oliver Baumann", "Bernd Leno",
+        # Brazil
+        "Alisson Becker", "Ederson", "Neto",
+        # England
+        "Jordan Pickford", "Aaron Ramsdale", "Dean Henderson",
+        # Spain
+        "Unai Simón", "David de Gea", "Kepa Arrizabalaga",
+        # Netherlands
+        "Remko Pasveer", "Mark Flekken", "Justin Bijlow",
+        # Belgium
+        "Thibaut Courtois", "Simon Mignolet", "Koen Casteels",
+        # Portugal
+        "Rui Patrício", "José Sá", "Eduardo Pereira",
+        # Mexico
+        "Guillermo Ochoa", "Alfredo Talavera", "Luis Malagón",
+        # USA
+        "Matt Turner", "Ethan Horvath", "Sean Johnson",
+        # Canada
+        "Milan Borjan", "Maxime Crépeau",
+        # Senegal
+        "Édouard Mendy", "Lamine Ndiaye",
+        # Uruguay
+        "Fernando Muslera", "Sergio Rochet",
+        # Italy
+        "Gianluigi Donnarumma", "Alex Meret", "Guglielmo Vicario",
+        # Australia
+        "Andrew Redmayne", "Danny Vukovic",
+        # Japan
+        "Shuichi Gonda", "Eiji Kawashima",
+        # South Korea
+        "Jo Hyeon-woo", "Song Bum-keun",
+        # Colombia
+        "David Ospina", "Camilo Vargas",
+        # Ecuador
+        "Pedro Ortiz", "Diego Dominguez"
+    ]
+
+    known_players = list(dict.fromkeys(wc2026_players))  # Remove dupes, preserve order
+    known_keepers = list(dict.fromkeys(wc2026_keepers))
 
 
 # ---------------------------------------------------------------------------

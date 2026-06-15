@@ -49,30 +49,31 @@ async function seed() {
 
   const now = new Date()
 
+  // 2026 FIFA World Cup Matches
   const WORLD_CUP_MATCHES = [
     // 10 FINISHED
-    { home: 'Brazil', away: 'Serbia', homeScore: 2, awayScore: 0, daysAgo: 20 },
-    { home: 'Cameroon', away: 'Switzerland', homeScore: 0, awayScore: 1, daysAgo: 19 },
-    { home: 'Uruguay', away: 'South Korea', homeScore: 0, awayScore: 0, daysAgo: 18 },
-    { home: 'Portugal', away: 'Ghana', homeScore: 3, awayScore: 2, daysAgo: 17 },
-    { home: 'France', away: 'Australia', homeScore: 4, awayScore: 1, daysAgo: 16 },
-    { home: 'Argentina', away: 'Saudi Arabia', homeScore: 1, awayScore: 2, daysAgo: 15 },
-    { home: 'Germany', away: 'Japan', homeScore: 1, awayScore: 2, daysAgo: 14 },
-    { home: 'Spain', away: 'Costa Rica', homeScore: 7, awayScore: 0, daysAgo: 13 },
-    { home: 'Morocco', away: 'Croatia', homeScore: 0, awayScore: 0, daysAgo: 12 },
-    { home: 'England', away: 'Iran', homeScore: 6, awayScore: 2, daysAgo: 11 },
+    { home: 'Argentina', away: 'Uruguay', homeScore: 2, awayScore: 0, daysAgo: 20 },
+    { home: 'France', away: 'Spain', homeScore: 1, awayScore: 1, daysAgo: 19 },
+    { home: 'Brazil', away: 'Germany', homeScore: 2, awayScore: 1, daysAgo: 18 },
+    { home: 'England', away: 'Portugal', homeScore: 3, awayScore: 2, daysAgo: 17 },
+    { home: 'Netherlands', away: 'Belgium', homeScore: 0, awayScore: 0, daysAgo: 16 },
+    { home: 'Italy', away: 'Mexico', homeScore: 1, awayScore: 0, daysAgo: 15 },
+    { home: 'Japan', away: 'South Korea', homeScore: 1, awayScore: 0, daysAgo: 14 },
+    { home: 'Colombia', away: 'Ecuador', homeScore: 2, awayScore: 1, daysAgo: 13 },
+    { home: 'Canada', away: 'Australia', homeScore: 0, awayScore: 2, daysAgo: 12 },
+    { home: 'USA', away: 'Mexico', homeScore: 2, awayScore: 1, daysAgo: 11 },
     // 7 SCHEDULED
-    { home: 'Netherlands', away: 'Qatar', daysFromNow: 5 },
-    { home: 'Ecuador', away: 'Senegal', daysFromNow: 6 },
-    { home: 'USA', away: 'Wales', daysFromNow: 7 },
-    { home: 'Mexico', away: 'Poland', daysFromNow: 8 },
-    { home: 'Tunisia', away: 'Australia', daysFromNow: 9 },
-    { home: 'Japan', away: 'Spain', daysFromNow: 10 },
-    { home: 'Costa Rica', away: 'Germany', daysFromNow: 11 },
-    // 3 LIVE
-    { home: 'South Korea', away: 'Ghana', live: true },
-    { home: 'Serbia', away: 'Cameroon', live: true },
-    { home: 'Switzerland', away: 'Brazil', live: true },
+    { home: 'France', away: 'Argentina', daysFromNow: 5 },
+    { home: 'Brazil', away: 'Spain', daysFromNow: 6 },
+    { home: 'England', away: 'Netherlands', daysFromNow: 7 },
+    { home: 'Germany', away: 'Belgium', daysFromNow: 8 },
+    { home: 'Colombia', away: 'Uruguay', daysFromNow: 9 },
+    { home: 'Japan', away: 'Australia', daysFromNow: 10 },
+    { home: 'Portugal', away: 'Italy', daysFromNow: 11 },
+    // 3 LIVE (upcoming within 24h)
+    { home: 'Argentina', away: 'France', live: true },
+    { home: 'Brazil', away: 'England', live: true },
+    { home: 'Spain', away: 'Germany', live: true },
   ]
 
   const matches = []
