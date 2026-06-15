@@ -63,6 +63,7 @@ CREATE TABLE IF NOT EXISTS live_matches (
   home_score   INTEGER DEFAULT 0,
   away_score   INTEGER DEFAULT 0,
   status       TEXT DEFAULT 'scheduled',
+  status_detail TEXT DEFAULT '',
   minute       INTEGER,
   competition  TEXT,
   venue        TEXT,

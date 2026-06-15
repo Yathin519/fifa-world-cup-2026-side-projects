@@ -228,10 +228,15 @@ def build_feature_row(req: PredictRequest) -> pd.DataFrame:
 # ---------------------------------------------------------------------------
 # Ensemble prediction
 # ---------------------------------------------------------------------------
-def _ensemble_predict(models: List[Any], X: pd.DataFrame) -> tuple[np.ndarray, float]:
-    """Return mean probabilities and std dev across ensemble."""
+def _ensemble_predict(models: List[Any], X: pd.DataFrame, fallback_classes: int) -> tuple[np.ndarray, float]:
+    """Return mean probabilities and std dev across ensemble.
+
+    `fallback_classes` is the number of classes to assume when no models are
+    loaded (placement zones vs. keeper dives), so the uniform fallback has the
+    correct shape for the caller.
+    """
     if not models:
-        n_classes = len(placement_zones) if "placement" in str(models) else len(keeper_dives)
+        n_classes = max(1, fallback_classes)
         return np.ones(n_classes) / n_classes, 0.0
 
     all_probs = []
@@ -392,7 +397,7 @@ async def predict(req: PredictRequest):
     X = build_feature_row(req)
 
     # Placement prediction (ensemble)
-    placement_proba, placement_uncertainty = _ensemble_predict(placement_models, X)
+    placement_proba, placement_uncertainty = _ensemble_predict(placement_models, X, len(placement_zones))
     placement_proba = _apply_calibrator(placement_proba, placement_calibrator)
 
     placement_prob_list = []
@@ -404,7 +409,7 @@ async def predict(req: PredictRequest):
     placement_top = placement_prob_list[0]
 
     # Dive prediction (ensemble)
-    dive_proba, dive_uncertainty = _ensemble_predict(dive_models, X)
+    dive_proba, dive_uncertainty = _ensemble_predict(dive_models, X, len(keeper_dives))
     dive_proba = _apply_calibrator(dive_proba, dive_calibrator)
 
     dive_prob_list = []
@@ -572,69 +577,89 @@ def _shap_to_plain(feature: str, shap_val: float) -> str:
     return descriptions.get(feature, f"Feature '{feature}' {magnitude} {direction} the prediction")
 
 
+def _score_prob_for(
+    player: str, keeper: str, tournament: str, round_name: str,
+    is_sudden_death: bool, pressure_index: float, kick_number: int, score_diff: int = 0,
+) -> float:
+    """Model-derived scoring probability for one kicker in a given situation."""
+    req = PredictRequest(
+        player=player, keeper=keeper, tournament=tournament, round=round_name,
+        is_sudden_death=is_sudden_death, pressure_index=pressure_index,
+        score_diff_before_kick=score_diff, kick_number=kick_number,
+    )
+    X = build_feature_row(req)
+    p_proba, _ = _ensemble_predict(placement_models, X, len(placement_zones))
+    p_proba = _apply_calibrator(p_proba, placement_calibrator)
+    d_proba, _ = _ensemble_predict(dive_models, X, len(keeper_dives))
+    d_proba = _apply_calibrator(d_proba, dive_calibrator)
+    placement_dict = {
+        (placement_zones[i] if i < len(placement_zones) else str(i)): float(p)
+        for i, p in enumerate(p_proba)
+    }
+    dive_dict = {
+        (keeper_dives[i] if i < len(keeper_dives) else str(i)): float(p)
+        for i, p in enumerate(d_proba)
+    }
+    return _compute_scoring_probability(placement_dict, dive_dict)
+
+
 @app.post("/api/optimize-lineup")
 async def optimize_lineup(req: LineupRequest):
-    """Find optimal kick ordering from candidate players."""
+    """Find optimal kick ordering from candidate players.
+
+    Each candidate is scored with the model (player-specific), the five strongest
+    takers are selected, and they are sequenced by a leverage heuristic: the most
+    reliable taker closes (kick 5, the potential clincher), the next-best opens
+    (kick 1), and the remainder fill the middle by descending strength.
+    """
     if len(req.candidate_players) < 5:
         raise HTTPException(status_code=400, detail="Need at least 5 candidates")
 
-    import itertools
+    # Score every candidate with the model at a neutral-but-elevated pressure.
+    scored = []
+    for player in req.candidate_players[:15]:
+        prob = _score_prob_for(
+            player, req.keeper, req.tournament, req.round,
+            is_sudden_death=req.is_sudden_death, pressure_index=0.35, kick_number=3,
+        )
+        scored.append((player, prob))
 
-    candidates = req.candidate_players[:15]
-    best_order = None
-    best_expected = -1.0
-    best_details = []
+    # Select the five strongest takers (this is the real optimization — which five).
+    scored.sort(key=lambda x: -x[1])
+    top5 = scored[:5]
 
-    # Greedy: try top 5 by simple heuristic, then all 5! orderings
-    # Heuristic: higher career_rate first (we approximate with random since we don't have per-player rates in API)
-    # Simpler: just try all permutations of first 5 candidates
-    top_5 = candidates[:5]
+    # Leverage ordering for the chosen five.
+    strongest = top5[0]
+    opener = top5[1] if len(top5) > 1 else top5[0]
+    middle = top5[2:]
+    ordered = [opener] + middle + [strongest]
 
-    for perm in itertools.permutations(top_5):
-        expected_goals = 0.0
-        kick_details = []
-        for i, player in enumerate(perm):
-            kick_num = i + 1
-            # Approximate scoring probability based on kick position
-            # Kick 1 (opener): high baseline
-            # Kick 5 (closer): needs consistency
-            base_rate = 0.78 - (kick_num - 1) * 0.02  # Slight decline
-            if kick_num == 1:
-                role = "opener"
-                base_rate = 0.80
-            elif kick_num == 5:
-                role = "closer"
-                base_rate = 0.75
-            else:
-                role = "anchor"
+    kick_details = []
+    expected_goals = 0.0
+    for i, (player, prob) in enumerate(ordered):
+        kick_num = i + 1
+        role = "opener" if kick_num == 1 else "closer" if kick_num == 5 else "anchor"
+        expected_goals += prob
+        kick_details.append({
+            "player": player,
+            "scoring_probability": round(float(prob), 4),
+            "role": role,
+        })
 
-            expected_goals += base_rate
-            kick_details.append({
-                "player": player,
-                "scoring_probability": round(base_rate, 4),
-                "role": role,
-            })
-
-        if expected_goals > best_expected:
-            best_expected = expected_goals
-            best_order = list(perm)
-            best_details = kick_details
-
-    # Add reasoning
     reasoning_parts = []
-    for d in best_details:
+    for idx, d in enumerate(kick_details):
         if d["role"] == "opener":
-            reasoning_parts.append(f"{d['player']} leads off (highest baseline rate)")
+            reasoning_parts.append(f"{d['player']} leads off ({d['scoring_probability']:.0%} modelled)")
         elif d["role"] == "closer":
-            reasoning_parts.append(f"{d['player']} anchors (consistency under pressure)")
+            reasoning_parts.append(f"{d['player']} closes — strongest taker ({d['scoring_probability']:.0%} modelled)")
         else:
-            reasoning_parts.append(f"{d['player']} fills slot {best_details.index(d)+1}")
+            reasoning_parts.append(f"{d['player']} takes kick {idx + 1} ({d['scoring_probability']:.0%} modelled)")
 
     return {
         "model_version": model_version,
-        "optimal_order": best_order,
-        "expected_goals": round(best_expected, 4),
-        "kick_by_kick": best_details,
+        "optimal_order": [p for p, _ in ordered],
+        "expected_goals": round(expected_goals, 4),
+        "kick_by_kick": kick_details,
         "reasoning": "; ".join(reasoning_parts),
     }
 
@@ -730,9 +755,9 @@ async def _shootout_stream(sid: str):
 
         try:
             X = build_feature_row(req)
-            p_proba, _ = _ensemble_predict(placement_models, X)
+            p_proba, _ = _ensemble_predict(placement_models, X, len(placement_zones))
             p_proba = _apply_calibrator(p_proba, placement_calibrator)
-            d_proba, _ = _ensemble_predict(dive_models, X)
+            d_proba, _ = _ensemble_predict(dive_models, X, len(keeper_dives))
             d_proba = _apply_calibrator(d_proba, dive_calibrator)
 
             # Sample outcome
@@ -823,4 +848,5 @@ if _FRONTEND_DIR.exists():
 # ---------------------------------------------------------------------------
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run(app, host="0.0.0.0", port=port)

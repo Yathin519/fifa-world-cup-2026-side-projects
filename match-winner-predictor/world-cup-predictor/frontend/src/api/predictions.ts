@@ -20,6 +20,9 @@ export interface Prediction {
 export const createPrediction = (matchId: string, homeGoals: number, awayGoals: number) =>
   client.post<Prediction>('/predictions', { matchId, prediction: { homeGoals, awayGoals } })
 
+export const updatePrediction = (id: string, homeGoals: number, awayGoals: number) =>
+  client.patch<Prediction>(`/predictions/${id}`, { prediction: { homeGoals, awayGoals } })
+
 export const listMyPredictions = () =>
   client.get<Prediction[]>('/predictions')
 
