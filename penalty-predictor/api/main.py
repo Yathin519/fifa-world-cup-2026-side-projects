@@ -182,79 +182,164 @@ def _set_fallbacks():
 
     # 2026 World Cup squads fallback (when model bundle unavailable)
     wc2026_players = [
-        # Argentina
-        "Lionel Messi", "Ángel Di María", "Nicolás Otamendi", "Gonzalo Montiel", "Cristian Romero", "Lisandro Martínez", "Julián Álvarez", "Alexis Mac Allister", "Enzo Fernández", "Rodrigo De Paul", "Lautaro Martínez", "Alejandro Garnacho",
-        # France
-        "Kylian Mbappé", "Aurélien Tchouaméni", "N'Golo Kanté", "Antonio Rudiger", "Jules Koundé", "Raphaël Varane", "Benjamin Pavard", "Theo Hernández", "Dani Carvajal", "Moussa Diaby", "David Alaba", "Grégory Vignal",
-        # Germany
-        "Manuel Neuer", "Serge Gnabry", "Jamal Musiala", "Antonio Rudiger", "Niklas Süle", "Mats Hummels", "Joshua Kimmich", "İlkay Gündoğan", "Leroy Sané", "Florian Wirtz", "Kai Havertz",
-        # Brazil
-        "Neymar Jr", "Vinícius Júnior", "Rodrygo", "Lucas Paquetá", "Casemiro", "Fabinho", "Fred", "Eder Militão", "Thiago Silva", "Marquinhos", "Alex Sandro", "Danilo",
-        # England
-        "Harry Kane", "James Maddison", "Declan Rice", "Jude Bellingham", "Harry Winks", "Kyle Walker", "John Stones", "Luke Shaw", "Bukayo Saka", "Phil Foden", "Jack Grealish", "Dominic Solanke",
-        # Spain
-        "Sergio Busquets", "Pedri", "Gavi", "Carlos Soler", "Ferran Torres", "Álvaro Morata", "Pablo Sarabia", "Jordi Alba", "Sergio Reguilón", "Pau Torres", "Eric García",
-        # Netherlands
-        "Virgil van Dijk", "Denzel Dumfries", "Memphis Depay", "Frenkie de Jong", "Xavi Simons", "Sergiño Dest", "Cody Gakpo", "Matthijs de Ligt", "Daley Blind", "Steven Bergwijn", "Steven Berghuis",
-        # Belgium
-        "Kevin De Bruyne", "Eden Hazard", "Thorgan Hazard", "Axel Witsel", "Youri Tielemans", "Romelu Lukaku", "Michy Batshuayi", "Jan Vertonghen", "Toby Alderweireld", "Dedryck Boyata", "Thomas Meunier",
-        # Portugal
-        "Cristiano Ronaldo", "Bruno Fernandes", "Bernardo Silva", "João Félix", "Diogo Jota", "Nuno Mendes", "João Cancelo", "Rúben Dias", "Pepe", "Rafael Leão",
-        # Mexico
-        "Hirving Lozano", "Raúl Jiménez", "Alexis Vega", "Edson Álvarez", "Carlos Rodríguez", "Hector Herrera", "Jorge Sánchez", "Néstor Araujo", "Julián Araujo", "Iván Morales",
-        # USA
-        "Gio Reyna", "Weston McKennie", "Sergiño Dest", "Tyler Adams", "Joe Scally", "Chris Richards", "Antonee Robinson", "Geoff Cameron", "Cristian Roldan",
-        # Other major teams
-        "Senegal", "Sadio Mané", "Ismaïla Sarr", "Pape Matar Sarr", "Cheikhou Kouyaté",
-        "Uruguay", "Edinson Cavani", "Federico Valverde", "Giorgian de Arrascaeta", "Lucas Torreira", "Diego Godín",
-        "Japan", "Takehiro Tomiyasu", "Yuto Nagatomo", "Shinji Kagawa", "Kaoru Mitoma", "Takumi Minamino",
-        "South Korea", "Son Heung-min", "Lee Kang-in", "Kim Min-jae", "Hwang In-beom",
-        "Colombia", "James Rodríguez", "Duván Zapata", "Juan Cuadrado", "Wilmar Barrios",
-        "Ecuador", "Enner Valencia", "Moisés Caicedo", "Alexander Dominguez", "Pervis Estupiñán",
-        "Australia", "Aaron Mooy", "Trent Sainsbury", "Harry Souttar", "Matt Ryan"
+        # Argentina (Group J)
+        "Lionel Messi", "Nicolás Otamendi", "Cristian Romero", "Lisandro Martínez", "Julián Álvarez",
+        "Alexis Mac Allister", "Enzo Fernández", "Rodrigo De Paul", "Lautaro Martínez", "Alejandro Garnacho",
+        "Nico Paz", "Valentín Barco", "Thiago Almada",
+        # France (Group I)
+        "Kylian Mbappé", "Aurélien Tchouaméni", "N'Golo Kanté", "Jules Koundé", "William Saliba",
+        "Ibrahima Konaté", "Theo Hernández", "Malo Gusto", "Marcus Thuram", "Bradley Barcola",
+        "Ousmane Dembélé", "Michael Olise", "Rayan Cherki", "Warren Zaïre-Emery",
+        # Germany (Group E)
+        "Jamal Musiala", "Florian Wirtz", "Joshua Kimmich", "İlkay Gündoğan", "Leroy Sané",
+        "Kai Havertz", "Serge Gnabry", "Toni Kroos", "Robert Andrich", "Jonathan Tah",
+        "Antonio Rüdiger", "David Raum",
+        # Brazil (Group C)
+        "Neymar Jr", "Vinícius Júnior", "Raphinha", "Lucas Paquetá", "Casemiro",
+        "Eder Militão", "Marquinhos", "Gabriel Martinelli", "Endrick", "Matheus Cunha",
+        "Luiz Henrique", "Savinho",
+        # England (Group L)
+        "Harry Kane", "Declan Rice", "Jude Bellingham", "Kyle Walker", "John Stones",
+        "Bukayo Saka", "Marcus Rashford", "Ivan Toney", "Ollie Watkins", "Kobbie Mainoo",
+        "Eberechi Eze", "Noni Madueke", "Anthony Gordon",
+        # Spain (Group H) — no Real Madrid players selected
+        "Lamine Yamal", "Nico Williams", "Rodri", "Pedri", "Gavi",
+        "Dani Olmo", "Martín Zubimendi", "Mikel Merino", "Fabián Ruiz", "Ferran Torres",
+        "Mikel Oyarzabal", "Álex Baena", "Yéremy Pino",
+        # Netherlands (Group F)
+        "Virgil van Dijk", "Denzel Dumfries", "Frenkie de Jong", "Xavi Simons",
+        "Cody Gakpo", "Memphis Depay", "Tijjani Reijnders", "Nathan Aké",
+        "Steven Bergwijn", "Donyell Malen",
+        # Belgium (Group G)
+        "Kevin De Bruyne", "Romelu Lukaku", "Youri Tielemans", "Axel Witsel",
+        "Dodi Lukebakio", "Leandro Trossard", "Thomas Meunier", "Wout Faes",
+        "Charles De Ketelaere", "Lois Openda",
+        # Portugal (Group K)
+        "Cristiano Ronaldo", "Bruno Fernandes", "Bernardo Silva", "Nuno Mendes",
+        "Rúben Dias", "Rafael Leão", "Diogo Jota", "João Félix", "Vitinha",
+        "Pedro Neto", "João Cancelo",
+        # Mexico (Group A)
+        "Hirving Lozano", "Raúl Jiménez", "Edson Álvarez", "Jorge Sánchez",
+        "Julián Araujo", "Orbelin Pineda", "Uriel Antuna", "Roberto Alvarado",
+        # USA (Group D)
+        "Gio Reyna", "Weston McKennie", "Tyler Adams", "Christian Pulisic",
+        "Brenden Aaronson", "Antonee Robinson", "Tim Weah", "Josh Sargent",
+        # Colombia (Group K)
+        "James Rodríguez", "Luis Díaz", "Falcao", "Duván Zapata",
+        "Moisés Caicedo", "Richard Ríos", "Jhon Arias",
+        # Uruguay (Group H)
+        "Federico Valverde", "Giorgian de Arrascaeta", "Darwin Núñez",
+        "Rodrigo Bentancur", "Ronald Araújo", "Facundo Torres",
+        # Japan (Group F)
+        "Takehiro Tomiyasu", "Kaoru Mitoma", "Takumi Minamino",
+        "Wataru Endō", "Junya Itō", "Ritsu Dōan", "Daichi Kamada",
+        # South Korea (Group A)
+        "Son Heung-min", "Lee Kang-in", "Kim Min-jae", "Hwang Hee-chan", "Cho Gue-sung",
+        # Australia (Group D)
+        "Aaron Mooy", "Harry Souttar", "Mathew Leckie", "Mitchell Duke", "Ajdin Hrustic",
+        # Senegal (Group I)
+        "Sadio Mané", "Ismaïla Sarr", "Pape Matar Sarr", "Cheikhou Kouyaté", "Idrissa Gueye",
+        # Morocco (Group C)
+        "Hakim Ziyech", "Achraf Hakimi", "Youssef En-Nesyri", "Sofyan Amrabat",
+        "Romain Saïss", "Nayef Aguerd",
+        # Ecuador (Group E)
+        "Enner Valencia", "Moisés Caicedo", "Pervis Estupiñán", "Ángelo Preciado",
+        # Canada (Group B)
+        "Alphonso Davies", "Jonathan David", "Cyle Larin", "Tajon Buchanan",
+        "Stephen Eustáquio", "Richie Laryea",
+        # Croatia (Group L)
+        "Luka Modrić", "Ivan Perišić", "Mateo Kovačić", "Joško Gvardiol",
+        "Andrej Kramarić", "Marcelo Brozović",
+        # Norway (Group I)
+        "Erling Haaland", "Martin Ødegaard", "Alexander Sørloth",
+        "Sander Berge", "Kristoffer Ajer",
+        # Ghana (Group L)
+        "Mohammed Kudus", "Thomas Partey", "André Ayew", "Jordan Ayew", "Inaki Williams",
+        # Iran (Group G)
+        "Mehdi Taremi", "Sardar Azmoun", "Alireza Jahanbakhsh", "Ali Gholizadeh",
+        # Saudi Arabia (Group H)
+        "Salem Al-Dawsari", "Firas Al-Buraikan", "Mohammed Al-Qasim", "Abdullah Al-Hamdan",
+        # Algeria (Group J)
+        "Riyad Mahrez", "Islam Slimani", "Samir Nasri", "Yacine Brahimi", "Ismail Bennacer",
+        # Switzerland (Group B)
+        "Granit Xhaka", "Xherdan Shaqiri", "Breel Embolo", "Yann Sommer", "Manuel Akanji",
+        # Austria (Group J)
+        "David Alaba", "Marko Arnautović", "Marcel Sabitzer", "Christoph Baumgartner",
+        # Scotland (Group C)
+        "Andy Robertson", "Scott McTominay", "Che Adams", "Ryan Christie",
+        # Turkey (Group D)
+        "Hakan Çalhanoğlu", "Arda Güler", "Burak Yılmaz", "Kenan Yıldız",
+        # Paraguay (Group D)
+        "Miguel Almirón", "Ángel Romero", "Julio Enciso", "Carlos González",
+        # Sweden (Group F)
+        "Zlatan Ibrahimović", "Viktor Gyökeres", "Dejan Kulusevski", "Emil Forsberg",
+        # Egypt (Group G)
+        "Mohamed Salah", "Mostafa Mohamed", "Ahmed Hegazi", "Amr El Solia",
+        # New Zealand (Group G)
+        "Chris Wood", "Winston Reid", "Ryan Thomas",
+        # Jordan (Group J)
+        "Musa Al-Taamari", "Baha' Faisal", "Ya'Rob Al-Wehdat",
+        # Iraq (Group I)
+        "Aymen Hussein", "Ali Jasim", "Ahmed Yasin",
+        # Bosnia (Group B)
+        "Edin Džeko", "Miralem Pjanić", "Sead Kolašinac", "Haris Seferović",
     ]
 
     wc2026_keepers = [
         # Argentina
         "Emiliano Martínez", "Juan Musso", "Franco Armani",
-        # France
-        "Hugo Lloris", "Alphonse Areola", "Steve Mandanda",
+        # France — Mike Maignan (not Hugo Lloris who retired)
+        "Mike Maignan", "Alphonse Areola", "Brice Samba",
         # Germany
-        "Oliver Baumann", "Bernd Leno",
+        "Manuel Neuer", "Oliver Baumann", "Bernd Leno",
         # Brazil
-        "Alisson Becker", "Ederson", "Neto",
+        "Alisson Becker", "Ederson",
         # England
         "Jordan Pickford", "Aaron Ramsdale", "Dean Henderson",
         # Spain
-        "Unai Simón", "David de Gea", "Kepa Arrizabalaga",
+        "Unai Simón", "David Raya", "Álex Remiro",
         # Netherlands
-        "Remko Pasveer", "Mark Flekken", "Justin Bijlow",
+        "Mark Flekken", "Bart Verbruggen", "Remko Pasveer",
         # Belgium
-        "Thibaut Courtois", "Simon Mignolet", "Koen Casteels",
+        "Thibaut Courtois", "Koen Casteels", "Matz Sels",
         # Portugal
-        "Rui Patrício", "José Sá", "Eduardo Pereira",
+        "Rui Patrício", "Diogo Costa", "José Sá",
         # Mexico
-        "Guillermo Ochoa", "Alfredo Talavera", "Luis Malagón",
+        "Guillermo Ochoa", "Luis Malagón", "Rodolfo Cota",
         # USA
-        "Matt Turner", "Ethan Horvath", "Sean Johnson",
+        "Matt Turner", "Ethan Horvath", "Patrick Schulte",
         # Canada
         "Milan Borjan", "Maxime Crépeau",
         # Senegal
-        "Édouard Mendy", "Lamine Ndiaye",
+        "Édouard Mendy", "Alfred Gomis",
         # Uruguay
-        "Fernando Muslera", "Sergio Rochet",
-        # Italy
-        "Gianluigi Donnarumma", "Alex Meret", "Guglielmo Vicario",
+        "Sergio Rochet", "Gastón Servio",
+        # Croatia
+        "Dominik Livaković", "Ivo Grbić",
+        # Morocco
+        "Yassine Bounou", "Munir Mohamedi",
         # Australia
-        "Andrew Redmayne", "Danny Vukovic",
+        "Mat Ryan", "Andrew Redmayne",
         # Japan
-        "Shuichi Gonda", "Eiji Kawashima",
+        "Shuichi Gonda", "Daniel Schmidt",
         # South Korea
-        "Jo Hyeon-woo", "Song Bum-keun",
+        "Jo Hyeon-woo", "Kim Seung-gyu",
         # Colombia
-        "David Ospina", "Camilo Vargas",
+        "Camilo Vargas", "David Ospina",
         # Ecuador
-        "Pedro Ortiz", "Diego Dominguez"
+        "Hernán Galíndez", "Moisés Ramírez",
+        # Norway
+        "Ørjan Nyland", "Jørgen Strand Larsen",
+        # Algeria
+        "Raïs Mbolhi", "Alexandre Oukidja",
+        # Switzerland
+        "Yann Sommer", "Gregor Kobel",
+        # Ghana
+        "Lawrence Ati-Zigi", "Ibrahim Danlad",
+        # Iran
+        "Alireza Beiranvand", "Payam Niazmand",
+        # Saudi Arabia
+        "Mohammed Al-Owais", "Fawaz Al-Qarni",
     ]
 
     known_players = list(dict.fromkeys(wc2026_players))  # Remove dupes, preserve order

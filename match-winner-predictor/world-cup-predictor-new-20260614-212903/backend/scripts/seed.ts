@@ -49,31 +49,31 @@ async function seed() {
 
   const now = new Date()
 
-  // 2026 FIFA World Cup Matches
+  // 2026 FIFA World Cup Group Stage Matches (real group assignments)
   const WORLD_CUP_MATCHES = [
-    // 10 FINISHED
-    { home: 'Argentina', away: 'Uruguay', homeScore: 2, awayScore: 0, daysAgo: 20 },
-    { home: 'France', away: 'Spain', homeScore: 1, awayScore: 1, daysAgo: 19 },
-    { home: 'Brazil', away: 'Germany', homeScore: 2, awayScore: 1, daysAgo: 18 },
-    { home: 'England', away: 'Portugal', homeScore: 3, awayScore: 2, daysAgo: 17 },
-    { home: 'Netherlands', away: 'Belgium', homeScore: 0, awayScore: 0, daysAgo: 16 },
-    { home: 'Italy', away: 'Mexico', homeScore: 1, awayScore: 0, daysAgo: 15 },
-    { home: 'Japan', away: 'South Korea', homeScore: 1, awayScore: 0, daysAgo: 14 },
-    { home: 'Colombia', away: 'Ecuador', homeScore: 2, awayScore: 1, daysAgo: 13 },
-    { home: 'Canada', away: 'Australia', homeScore: 0, awayScore: 2, daysAgo: 12 },
-    { home: 'USA', away: 'Mexico', homeScore: 2, awayScore: 1, daysAgo: 11 },
-    // 7 SCHEDULED
-    { home: 'France', away: 'Argentina', daysFromNow: 5 },
-    { home: 'Brazil', away: 'Spain', daysFromNow: 6 },
-    { home: 'England', away: 'Netherlands', daysFromNow: 7 },
-    { home: 'Germany', away: 'Belgium', daysFromNow: 8 },
-    { home: 'Colombia', away: 'Uruguay', daysFromNow: 9 },
-    { home: 'Japan', away: 'Australia', daysFromNow: 10 },
-    { home: 'Portugal', away: 'Italy', daysFromNow: 11 },
-    // 3 LIVE (upcoming within 24h)
-    { home: 'Argentina', away: 'France', live: true },
-    { home: 'Brazil', away: 'England', live: true },
-    { home: 'Spain', away: 'Germany', live: true },
+    // 10 FINISHED — actual group stage pairings
+    { home: 'Argentina', away: 'Algeria',    homeScore: 2, awayScore: 0, daysAgo: 20 }, // Group J
+    { home: 'France',    away: 'Norway',     homeScore: 2, awayScore: 1, daysAgo: 19 }, // Group I
+    { home: 'Brazil',    away: 'Morocco',    homeScore: 2, awayScore: 0, daysAgo: 18 }, // Group C
+    { home: 'England',   away: 'Croatia',    homeScore: 1, awayScore: 0, daysAgo: 17 }, // Group L
+    { home: 'Spain',     away: 'Saudi Arabia', homeScore: 3, awayScore: 0, daysAgo: 16 }, // Group H
+    { home: 'Germany',   away: 'Ecuador',    homeScore: 2, awayScore: 1, daysAgo: 15 }, // Group E
+    { home: 'Netherlands', away: 'Japan',   homeScore: 1, awayScore: 1, daysAgo: 14 }, // Group F
+    { home: 'USA',       away: 'Paraguay',   homeScore: 2, awayScore: 1, daysAgo: 13 }, // Group D
+    { home: 'Belgium',   away: 'Iran',       homeScore: 1, awayScore: 0, daysAgo: 12 }, // Group G
+    { home: 'Portugal',  away: 'Colombia',   homeScore: 1, awayScore: 2, daysAgo: 11 }, // Group K
+    // 7 SCHEDULED — second matchday group stage games
+    { home: 'Argentina', away: 'Austria',    daysFromNow: 2  }, // Group J
+    { home: 'Brazil',    away: 'Scotland',   daysFromNow: 3  }, // Group C
+    { home: 'England',   away: 'Ghana',      daysFromNow: 4  }, // Group L
+    { home: 'France',    away: 'Senegal',    daysFromNow: 5  }, // Group I
+    { home: 'Spain',     away: 'Uruguay',    daysFromNow: 6  }, // Group H
+    { home: 'Germany',   away: "Côte d'Ivoire", daysFromNow: 7 }, // Group E
+    { home: 'Portugal',  away: 'Uzbekistan', daysFromNow: 8  }, // Group K
+    // 3 LIVE — other groups in progress
+    { home: 'South Korea', away: 'Czechia',  live: true }, // Group A
+    { home: 'Switzerland', away: 'Qatar',    live: true }, // Group B
+    { home: 'Scotland',    away: 'Haiti',    live: true }, // Group C
   ]
 
   const matches = []
