@@ -1,0 +1,13 @@
+.claude/
+*.log
+*.orig
+shots/
+**/prisma/dev.db
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+dist/
+.next/
+*.err.log
+*.out.log

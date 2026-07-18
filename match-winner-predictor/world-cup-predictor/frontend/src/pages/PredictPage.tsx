@@ -45,11 +45,11 @@ export default function PredictPage() {
     <div style={{ maxWidth: 420, margin: '60px auto', padding: '0 16px' }}>
       <h2>Submit Prediction</h2>
       {match && (
-        <div style={{ marginBottom: 24, padding: '12px 16px', background: '#f5f5f5', borderRadius: 6 }}>
+        <div style={{ marginBottom: 24, padding: '12px 16px', background: '#111c33', borderRadius: 6 }}>
           <p style={{ margin: 0, fontSize: 18, fontWeight: 600 }}>
             {match.homeTeam} vs {match.awayTeam}
           </p>
-          <p style={{ margin: '4px 0 0', fontSize: 13, color: '#555' }}>
+          <p style={{ margin: '4px 0 0', fontSize: 13, color: '#94a3b8' }}>
             Kickoff: {new Date(match.kickoffTime).toLocaleString()}
           </p>
         </div>

@@ -1,3 +1,47 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Dark-blue theme. The pages use stock Tailwind gray utilities; these */
+/* overrides remap them to a navy palette without touching every file. */
+/* ------------------------------------------------------------------ */
+:root { color-scheme: dark; }
+
+html, body {
+  background-color: #0a1226;
+  color: #e2e8f0;
+}
+
+/* surfaces */
+.bg-gray-50  { background-color: #0a1226 !important; }
+.bg-gray-100 { background-color: #0e1a33 !important; }
+.bg-white    { background-color: #111c33 !important; }
+.bg-gray-900 { background-color: #16264a !important; } /* nav + primary buttons */
+.bg-gray-800 { background-color: #1b2e57 !important; }
+.hover\:bg-gray-700:hover { background-color: #2563eb !important; }
+
+/* borders */
+.border-gray-200 { border-color: #24324d !important; }
+.border-gray-300 { border-color: #2b3a59 !important; }
+
+/* text */
+.text-gray-900 { color: #f1f5f9 !important; }
+.text-gray-800 { color: #e2e8f0 !important; }
+.text-gray-700 { color: #cbd5e1 !important; }
+.text-gray-600 { color: #aab8d0 !important; }
+.text-gray-500 { color: #94a3b8 !important; }
+.text-gray-400 { color: #8aa0bf !important; }
+
+/* focus ring -> blue */
+.focus\:ring-gray-900:focus { --tw-ring-color: #3b82f6 !important; }
+
+/* inputs */
+input, select, textarea {
+  background-color: #0d1730 !important;
+  color: #e2e8f0 !important;
+}
+input::placeholder, textarea::placeholder { color: #64748b !important; }
+
+/* card shadows read better as subtle blue glow on dark */
+.shadow-sm { box-shadow: 0 1px 3px rgba(0,0,0,0.4) !important; }

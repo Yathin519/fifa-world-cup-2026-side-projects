@@ -10,10 +10,10 @@ const STATE_LABEL: Record<string, string> = {
 }
 
 const STATE_COLOR: Record<string, string> = {
-  DRAFT: '#555',
-  LOCKED: '#c70',
-  REVEALED: '#00c',
-  SCORED: '#080',
+  DRAFT: '#94a3b8',
+  LOCKED: '#fbbf24',
+  REVEALED: '#60a5fa',
+  SCORED: '#34d399',
 }
 
 export default function MyPredictionsPage() {
@@ -40,7 +40,7 @@ export default function MyPredictionsPage() {
       {predictions.length > 0 && (
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
-            <tr style={{ borderBottom: '2px solid #ccc', textAlign: 'left' }}>
+            <tr style={{ borderBottom: '2px solid #24324d', textAlign: 'left' }}>
               <th style={{ padding: '10px 8px' }}>Match</th>
               <th style={{ padding: '10px 8px' }}>Prediction</th>
               <th style={{ padding: '10px 8px' }}>State</th>
@@ -52,7 +52,7 @@ export default function MyPredictionsPage() {
             {predictions.map(p => {
               const revealed = p.state === 'REVEALED' || p.state === 'SCORED'
               return (
-                <tr key={p.id} style={{ borderBottom: '1px solid #eee' }}>
+                <tr key={p.id} style={{ borderBottom: '1px solid #1c2942' }}>
                   <td style={{ padding: '10px 8px' }}>
                     {p.match
                       ? `${p.match.homeTeam} vs ${p.match.awayTeam}`
@@ -61,7 +61,7 @@ export default function MyPredictionsPage() {
                   <td style={{ padding: '10px 8px' }}>
                     {revealed
                       ? `${p.prediction_payload.homeGoals} – ${p.prediction_payload.awayGoals}`
-                      : <span style={{ color: '#999', fontStyle: 'italic' }}>Hidden</span>}
+                      : <span style={{ color: '#7c92b2', fontStyle: 'italic' }}>Hidden</span>}
                   </td>
                   <td style={{ padding: '10px 8px', color: STATE_COLOR[p.state], fontWeight: 500 }}>
                     {STATE_LABEL[p.state] ?? p.state}

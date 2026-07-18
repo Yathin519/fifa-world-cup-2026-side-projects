@@ -20,7 +20,7 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse, JSONResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from sklearn.preprocessing import LabelEncoder
 
 try:
@@ -73,7 +73,10 @@ class PredictRequest(BaseModel):
     tournament: str
     round: str
     is_sudden_death: bool = False
-    pressure_index: float = Field(default=0.3, ge=0.0, le=1.0)
+    # Accepts either a normalized 0-1 float (API callers) or a 1-10 UI slider
+    # value; the validator below normalizes anything > 1 down to the 0-1 range
+    # the models were trained on.
+    pressure_index: float = Field(default=0.3, ge=0.0, le=10.0)
     score_diff_before_kick: int = Field(default=0, ge=-5, le=5)
     kick_number: int = Field(default=1, ge=1, le=20)
     # Optional pressure cascade params
@@ -82,6 +85,15 @@ class PredictRequest(BaseModel):
     team_momentum: Optional[float] = None
     must_score: bool = False
     opposition_just_missed: bool = False
+
+    @field_validator("pressure_index")
+    @classmethod
+    def _normalize_pressure(cls, v: float) -> float:
+        # UI slider sends 1-10; the model expects 0-1. Values already in
+        # [0, 1] are treated as pre-normalized and passed through unchanged.
+        if v > 1.0:
+            v = v / 10.0
+        return max(0.0, min(1.0, v))
 
 
 class LineupRequest(BaseModel):

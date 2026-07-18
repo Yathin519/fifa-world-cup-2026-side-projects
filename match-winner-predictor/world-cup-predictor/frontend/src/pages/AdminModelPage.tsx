@@ -45,7 +45,7 @@ export default function AdminModelPage() {
 
   if (loading) return <p style={{ padding: 24 }}>Loading...</p>
 
-  const onlineColor = health?.alive ? '#27ae60' : '#e74c3c'
+  const onlineColor = health?.alive ? '#22c55e' : '#ef4444'
   const onlineText = health?.alive ? 'Online' : 'Offline'
 
   return (
@@ -56,12 +56,12 @@ export default function AdminModelPage() {
       <div style={{ display: 'flex', gap: 16, alignItems: 'center', marginBottom: 24, flexWrap: 'wrap' }}>
         <div style={{
           display: 'flex', alignItems: 'center', gap: 8, padding: '8px 16px',
-          background: health?.alive ? '#dff0e8' : '#fdecea',
+          background: health?.alive ? '#0f2a1f' : '#2a1414',
           borderRadius: 20, fontSize: 14,
         }}>
           <span style={{ width: 10, height: 10, borderRadius: '50%', background: onlineColor, display: 'inline-block' }} />
           ML Service: <strong>{onlineText}</strong>
-          {health?.alive && <span style={{ color: '#555' }}>— {health.version}</span>}
+          {health?.alive && <span style={{ color: '#94a3b8' }}>— {health.version}</span>}
         </div>
         <button
           onClick={handleReload}
@@ -70,13 +70,13 @@ export default function AdminModelPage() {
         >
           {reloading ? 'Reloading...' : 'Reload Model'}
         </button>
-        {msg && <span style={{ fontSize: 13, color: '#555' }}>{msg}</span>}
+        {msg && <span style={{ fontSize: 13, color: '#94a3b8' }}>{msg}</span>}
       </div>
 
       {metrics && (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
           {/* Model info */}
-          <div style={{ background: '#f9f9f9', border: '1px solid #e5e5e5', borderRadius: 8, padding: 20 }}>
+          <div style={{ background: '#111c33', border: '1px solid #24324d', borderRadius: 8, padding: 20 }}>
             <h3 style={{ margin: '0 0 16px' }}>Model Info</h3>
             <table style={{ width: '100%', fontSize: 13, borderCollapse: 'collapse' }}>
               <tbody>
@@ -87,8 +87,8 @@ export default function AdminModelPage() {
                   ['Features', metrics.features_used ?? Object.keys(metrics.feature_importance ?? {}).length],
                   ['CV folds', '5-fold stratified'],
                 ].map(([k, v]) => (
-                  <tr key={k} style={{ borderBottom: '1px solid #eee' }}>
-                    <td style={{ padding: '8px 4px', color: '#777', width: '45%' }}>{k}</td>
+                  <tr key={k} style={{ borderBottom: '1px solid #1c2942' }}>
+                    <td style={{ padding: '8px 4px', color: '#8aa0bf', width: '45%' }}>{k}</td>
                     <td style={{ padding: '8px 4px', fontWeight: 500 }}>{v ?? '—'}</td>
                   </tr>
                 ))}
@@ -97,7 +97,7 @@ export default function AdminModelPage() {
           </div>
 
           {/* Performance */}
-          <div style={{ background: '#f9f9f9', border: '1px solid #e5e5e5', borderRadius: 8, padding: 20 }}>
+          <div style={{ background: '#111c33', border: '1px solid #24324d', borderRadius: 8, padding: 20 }}>
             <h3 style={{ margin: '0 0 16px' }}>CV Performance</h3>
             <table style={{ width: '100%', fontSize: 13, borderCollapse: 'collapse' }}>
               <tbody>
@@ -108,8 +108,8 @@ export default function AdminModelPage() {
                   ['Log Loss', metrics.log_loss?.toFixed(4)],
                   ['Brier Score', metrics.brier_score?.toFixed(4)],
                 ].map(([k, v]) => (
-                  <tr key={k} style={{ borderBottom: '1px solid #eee' }}>
-                    <td style={{ padding: '8px 4px', color: '#777', width: '45%' }}>{k}</td>
+                  <tr key={k} style={{ borderBottom: '1px solid #1c2942' }}>
+                    <td style={{ padding: '8px 4px', color: '#8aa0bf', width: '45%' }}>{k}</td>
                     <td style={{ padding: '8px 4px', fontWeight: 500 }}>{v ?? '—'}</td>
                   </tr>
                 ))}
@@ -119,7 +119,7 @@ export default function AdminModelPage() {
 
           {/* Top features */}
           {metrics.feature_importance && (
-            <div style={{ gridColumn: '1 / -1', background: '#f9f9f9', border: '1px solid #e5e5e5', borderRadius: 8, padding: 20 }}>
+            <div style={{ gridColumn: '1 / -1', background: '#111c33', border: '1px solid #24324d', borderRadius: 8, padding: 20 }}>
               <h3 style={{ margin: '0 0 16px' }}>Top 15 Features (XGBoost gain)</h3>
               {Object.entries(metrics.feature_importance)
                 .sort((a, b) => b[1] - a[1])
@@ -128,12 +128,12 @@ export default function AdminModelPage() {
                   const max = Object.values(metrics.feature_importance!).reduce((a, b) => Math.max(a, b), 0)
                   return (
                     <div key={feat} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
-                      <span style={{ width: 20, fontSize: 11, color: '#bbb', textAlign: 'right' }}>#{i + 1}</span>
-                      <span style={{ width: 220, fontSize: 12, fontFamily: 'monospace', color: '#333', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{feat}</span>
-                      <div style={{ flex: 1, background: '#e0e0e0', borderRadius: 3, height: 12, overflow: 'hidden' }}>
-                        <div style={{ height: '100%', width: `${(val / max) * 100}%`, background: '#3a7bd5' }} />
+                      <span style={{ width: 20, fontSize: 11, color: '#6b7fa0', textAlign: 'right' }}>#{i + 1}</span>
+                      <span style={{ width: 220, fontSize: 12, fontFamily: 'monospace', color: '#cbd5e1', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{feat}</span>
+                      <div style={{ flex: 1, background: '#1e2b45', borderRadius: 3, height: 12, overflow: 'hidden' }}>
+                        <div style={{ height: '100%', width: `${(val / max) * 100}%`, background: '#3b82f6' }} />
                       </div>
-                      <span style={{ width: 50, fontSize: 12, color: '#666', textAlign: 'right' }}>{(val * 100).toFixed(2)}%</span>
+                      <span style={{ width: 50, fontSize: 12, color: '#94a3b8', textAlign: 'right' }}>{(val * 100).toFixed(2)}%</span>
                     </div>
                   )
                 })}
@@ -141,9 +141,9 @@ export default function AdminModelPage() {
           )}
 
           {/* Operations */}
-          <div style={{ gridColumn: '1 / -1', background: '#fff8e1', border: '1px solid #ffe082', borderRadius: 8, padding: 16, fontSize: 13 }}>
+          <div style={{ gridColumn: '1 / -1', background: '#2a2410', border: '1px solid #5a4a1a', borderRadius: 8, padding: 16, fontSize: 13 }}>
             <strong>Retraining commands (run on server):</strong>
-            <pre style={{ margin: '8px 0 0', background: '#fff3cd', padding: 12, borderRadius: 4, fontSize: 12, overflow: 'auto' }}>
+            <pre style={{ margin: '8px 0 0', background: '#2a2410', padding: 12, borderRadius: 4, fontSize: 12, overflow: 'auto' }}>
 {`python ml/scripts/download_statsbomb.py 300  # refresh data
 python ml/scripts/feature_engineering.py      # rebuild features
 python ml/scripts/train_model.py              # retrain model

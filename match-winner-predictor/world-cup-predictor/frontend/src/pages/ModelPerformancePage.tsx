@@ -4,15 +4,15 @@ import { getModelMetrics, getMLHealth, ModelMetrics } from '../api/ml'
 function MetricBox({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
     <div style={{
-      background: '#f9f9f9',
-      border: '1px solid #e5e5e5',
+      background: '#111c33',
+      border: '1px solid #24324d',
       borderRadius: 8,
       padding: '16px 20px',
       minWidth: 140,
     }}>
-      <div style={{ fontSize: 12, color: '#888', marginBottom: 4 }}>{label}</div>
-      <div style={{ fontSize: 24, fontWeight: 700, color: '#222' }}>{value}</div>
-      {note && <div style={{ fontSize: 11, color: '#aaa', marginTop: 4 }}>{note}</div>}
+      <div style={{ fontSize: 12, color: '#8aa0bf', marginBottom: 4 }}>{label}</div>
+      <div style={{ fontSize: 24, fontWeight: 700, color: '#e2e8f0' }}>{value}</div>
+      {note && <div style={{ fontSize: 11, color: '#7c92b2', marginTop: 4 }}>{note}</div>}
     </div>
   )
 }
@@ -21,13 +21,13 @@ function ImportanceBar({ feature, value, max }: { feature: string; value: number
   const pct = (value / max) * 100
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
-      <div style={{ width: 200, fontSize: 13, color: '#444', flexShrink: 0, fontFamily: 'monospace' }}>
+      <div style={{ width: 200, fontSize: 13, color: '#cbd5e1', flexShrink: 0, fontFamily: 'monospace' }}>
         {feature}
       </div>
-      <div style={{ flex: 1, background: '#eee', borderRadius: 3, height: 14, overflow: 'hidden' }}>
-        <div style={{ height: '100%', width: `${pct}%`, background: '#4a90d9', borderRadius: 3 }} />
+      <div style={{ flex: 1, background: '#1c2942', borderRadius: 3, height: 14, overflow: 'hidden' }}>
+        <div style={{ height: '100%', width: `${pct}%`, background: '#3b82f6', borderRadius: 3 }} />
       </div>
-      <div style={{ width: 55, textAlign: 'right', fontSize: 12, color: '#666' }}>
+      <div style={{ width: 55, textAlign: 'right', fontSize: 12, color: '#94a3b8' }}>
         {(value * 100).toFixed(2)}%
       </div>
     </div>
@@ -63,13 +63,13 @@ export default function ModelPerformancePage() {
         gap: 8,
         padding: '6px 14px',
         borderRadius: 20,
-        background: health?.alive ? '#dff0e8' : '#fdecea',
+        background: health?.alive ? '#0f2a1f' : '#2a1414',
         marginBottom: 24,
         fontSize: 13,
       }}>
         <span style={{
           width: 8, height: 8, borderRadius: '50%',
-          background: health?.alive ? '#27ae60' : '#e74c3c',
+          background: health?.alive ? '#22c55e' : '#ef4444',
           display: 'inline-block',
         }} />
         {health?.alive
@@ -78,7 +78,7 @@ export default function ModelPerformancePage() {
       </div>
 
       {error && (
-        <div style={{ background: '#fff3cd', border: '1px solid #ffc107', borderRadius: 6, padding: '12px 16px', marginBottom: 20, fontSize: 13 }}>
+        <div style={{ background: '#2a2410', border: '1px solid #b8860b', borderRadius: 6, padding: '12px 16px', marginBottom: 20, fontSize: 13 }}>
           {error}
         </div>
       )}
@@ -123,7 +123,7 @@ export default function ModelPerformancePage() {
           {metrics.feature_importance && Object.keys(metrics.feature_importance).length > 0 && (
             <>
               <h3 style={{ marginBottom: 16 }}>Feature Importance (XGBoost gain)</h3>
-              <div style={{ background: '#fafafa', border: '1px solid #eee', borderRadius: 8, padding: '20px 24px' }}>
+              <div style={{ background: '#111c33', border: '1px solid #1c2942', borderRadius: 8, padding: '20px 24px' }}>
                 {(() => {
                   const entries = Object.entries(metrics.feature_importance!)
                     .sort((a, b) => b[1] - a[1])
@@ -138,7 +138,7 @@ export default function ModelPerformancePage() {
           )}
 
           {/* Interpretation */}
-          <div style={{ marginTop: 32, padding: '16px 20px', background: '#f0f4ff', borderRadius: 8, fontSize: 13, lineHeight: 1.6 }}>
+          <div style={{ marginTop: 32, padding: '16px 20px', background: '#15233f', borderRadius: 8, fontSize: 13, lineHeight: 1.6 }}>
             <strong>Model notes:</strong>
             <ul style={{ margin: '8px 0 0', paddingLeft: 20 }}>
               <li>Trained on {metrics.dataset_size?.toLocaleString()} StatBomb open-data matches (3,961 total, post-NaN drop).</li>

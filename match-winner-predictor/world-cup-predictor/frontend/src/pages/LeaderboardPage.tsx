@@ -23,7 +23,7 @@ export default function LeaderboardPage() {
       {entries.length > 0 && (
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
-            <tr style={{ borderBottom: '2px solid #ccc', textAlign: 'left' }}>
+            <tr style={{ borderBottom: '2px solid #24324d', textAlign: 'left' }}>
               <th style={{ padding: '10px 8px' }}>Rank</th>
               <th style={{ padding: '10px 8px' }}>Username</th>
               <th style={{ padding: '10px 8px' }}>Points</th>
@@ -36,12 +36,12 @@ export default function LeaderboardPage() {
               <tr
                 key={e.userId}
                 style={{
-                  borderBottom: '1px solid #eee',
-                  background: i === 0 ? '#fffbe6' : 'transparent',
+                  borderBottom: '1px solid #1c2942',
+                  background: i === 0 ? '#1a2440' : 'transparent',
                 }}
               >
                 <td style={{ padding: '10px 8px', fontWeight: i < 3 ? 700 : 400 }}>
-                  {i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i + 1}`}
+                  {i === 0 ? 'ðŸ¥‡' : i === 1 ? 'ðŸ¥ˆ' : i === 2 ? 'ðŸ¥‰' : `#${i + 1}`}
                 </td>
                 <td style={{ padding: '10px 8px', fontWeight: 500 }}>{e.username}</td>
                 <td style={{ padding: '10px 8px', fontWeight: 600 }}>{e.totalPoints}</td>

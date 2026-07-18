@@ -1,0 +1,94 @@
+// LOCAL-DEV-ONLY schema. The production schema (schema.prisma) targets
+// PostgreSQL; this SQLite variant lets the app run natively on Windows
+// without Docker/Postgres. Enums become String (SQLite has no enum support).
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id String @id @default(cuid())
+  email String @unique
+  password String
+  username String @unique
+  role String @default("USER")
+  createdAt DateTime @default(now())
+
+  predictions Prediction[]
+  leaderboardEntry LeaderboardEntry?
+}
+
+model Match {
+  id String @id @default(cuid())
+  homeTeam String
+  awayTeam String
+  kickoffTime DateTime
+  status String @default("SCHEDULED")
+  homeScore Int?
+  awayScore Int?
+  finishedAt DateTime?
+  createdAt DateTime @default(now())
+
+  predictions Prediction[]
+
+  @@index([status])
+}
+
+model Prediction {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  matchId String
+  match Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  prediction_payload Json
+  prediction_hash String
+  hashVersion Int @default(1)
+
+  state String @default("DRAFT")
+  lockedAt DateTime?
+  revealedAt DateTime?
+  scoredAt DateTime?
+
+  points Int?
+
+  auditLogs PredictionAuditLog[]
+
+  createdAt DateTime @default(now())
+
+  @@unique([userId, matchId])
+  @@index([matchId])
+  @@index([userId])
+  @@index([state])
+}
+
+model LeaderboardEntry {
+  id String @id @default(cuid())
+  userId String @unique
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  totalPoints Int @default(0)
+  predictionsScored Int @default(0)
+  exactPredictions Int @default(0)
+
+  updatedAt DateTime @updatedAt
+}
+
+model PredictionAuditLog {
+  id String @id @default(cuid())
+  predictionId String
+  prediction Prediction @relation(fields: [predictionId], references: [id], onDelete: Cascade)
+
+  userId String
+  action String
+  metadata Json?
+
+  createdAt DateTime @default(now())
+
+  @@index([predictionId])
+  @@index([userId])
+}

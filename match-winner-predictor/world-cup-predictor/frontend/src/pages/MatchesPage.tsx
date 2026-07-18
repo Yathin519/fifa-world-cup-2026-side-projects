@@ -4,9 +4,9 @@ import { listMatches, Match } from '../api/matches'
 import { useAuth } from '../contexts/AuthContext'
 
 const STATUS_COLOR: Record<string, string> = {
-  SCHEDULED: '#555',
-  LIVE: '#c00',
-  FINISHED: '#080',
+  SCHEDULED: '#94a3b8',
+  LIVE: '#f87171',
+  FINISHED: '#34d399',
 }
 
 export default function MatchesPage() {
@@ -31,7 +31,7 @@ export default function MatchesPage() {
       {matches.length === 0 && <p>No matches available.</p>}
       <table style={{ width: '100%', borderCollapse: 'collapse' }}>
         <thead>
-          <tr style={{ borderBottom: '2px solid #ccc', textAlign: 'left' }}>
+          <tr style={{ borderBottom: '2px solid #24324d', textAlign: 'left' }}>
             <th style={{ padding: '10px 8px' }}>Match</th>
             <th style={{ padding: '10px 8px' }}>Kickoff</th>
             <th style={{ padding: '10px 8px' }}>Status</th>
@@ -41,18 +41,18 @@ export default function MatchesPage() {
         </thead>
         <tbody>
           {matches.map(m => (
-            <tr key={m.id} style={{ borderBottom: '1px solid #eee' }}>
+            <tr key={m.id} style={{ borderBottom: '1px solid #1c2942' }}>
               <td style={{ padding: '10px 8px' }}>
                 <strong>{m.homeTeam}</strong> vs <strong>{m.awayTeam}</strong>
               </td>
-              <td style={{ padding: '10px 8px', fontSize: 13, color: '#555' }}>
+              <td style={{ padding: '10px 8px', fontSize: 13, color: '#94a3b8' }}>
                 {new Date(m.kickoffTime).toLocaleString()}
               </td>
-              <td style={{ padding: '10px 8px', color: STATUS_COLOR[m.status] ?? '#555', fontWeight: 500 }}>
+              <td style={{ padding: '10px 8px', color: STATUS_COLOR[m.status] ?? '#94a3b8', fontWeight: 500 }}>
                 {m.status}
               </td>
               <td style={{ padding: '10px 8px' }}>
-                {m.homeScore !== null ? `${m.homeScore} – ${m.awayScore}` : '—'}
+                {m.homeScore !== null ? `${m.homeScore} - ${m.awayScore}` : '—'}
               </td>
               {user && (
                 <td style={{ padding: '10px 8px' }}>

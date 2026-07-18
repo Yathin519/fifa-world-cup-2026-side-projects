@@ -4,11 +4,11 @@ import { useAuth } from '../contexts/AuthContext'
 
 const navStyle: React.CSSProperties = {
   padding: '12px 24px',
-  borderBottom: '1px solid #ddd',
+  borderBottom: '1px solid #24324d',
   display: 'flex',
   gap: '20px',
   alignItems: 'center',
-  background: '#f8f8f8',
+  background: '#0d1730',
 }
 
 export default function Nav() {
@@ -30,12 +30,12 @@ export default function Nav() {
       <Link to="/model">AI Model</Link>
       {user && <Link to="/my-predictions">My Predictions</Link>}
       {user?.role === 'ADMIN' && (
-        <Link to="/admin/model" style={{ color: '#c00' }}>Admin</Link>
+        <Link to="/admin/model" style={{ color: '#f87171' }}>Admin</Link>
       )}
       <span style={{ marginLeft: 'auto', display: 'flex', gap: '12px', alignItems: 'center' }}>
         {user ? (
           <>
-            <span style={{ fontSize: 14, color: '#555' }}>{user.username}</span>
+            <span style={{ fontSize: 14, color: '#94a3b8' }}>{user.username}</span>
             <button onClick={handleLogout}>Logout</button>
           </>
         ) : (
