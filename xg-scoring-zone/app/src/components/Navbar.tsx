@@ -3,6 +3,7 @@ import { Eye, EyeOff, Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import { useSpoiler } from '@/contexts/SpoilerContext'
 import { cn } from '@/lib/utils'
+import { metadata } from '@/lib/data'
 
 export default function Navbar() {
   const { spoilerFree, toggleSpoilerFree } = useSpoiler();
@@ -32,7 +33,7 @@ export default function Navbar() {
               <span className="text-lg font-bold text-[#f1f5f9] tracking-tight">
                 xG ScoringZone
               </span>
-              <p className="text-xs text-[#6b7280]">Historical finishing analysis · 130k+ shots</p>
+              <p className="text-xs text-[#6b7280]">{metadata.competitions[0]} · {metadata.n_shots} shots · StatsBomb</p>
             </div>
           </Link>
 

@@ -1,5 +1,6 @@
 import type { Nation } from '@/types';
 import type { Insight } from './insights';
+import { metadata } from './data';
 
 export function generateScoutReport(nation: Nation, insight: Insight): string {
   const timestamp = new Date().toLocaleDateString('en-GB');
@@ -42,8 +43,8 @@ ${insight.summary}
 
 ═══════════════════════════════════════════════════════════════════
 Generated: ${timestamp}
-Data Source: Historical shot analysis from top European leagues (2022-2025)
-Model: XGBoost finishing efficiency prediction
+Data Source: ${metadata.source} — ${metadata.competitions.join(', ')} (${metadata.n_shots} shots, ${metadata.n_matches} matches)
+Model: XGBoost xG · AUC ${metadata.metrics.auc_ours.toFixed(3)} · Platt-calibrated
 ═══════════════════════════════════════════════════════════════════
 `;
 }

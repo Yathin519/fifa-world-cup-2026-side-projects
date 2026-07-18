@@ -1,73 +1,97 @@
-# React + TypeScript + Vite
+# ScoringZone ⚽
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Advanced football finishing analytics, built on real StatsBomb event data.**
 
-Currently, two official plugins are available:
+Which World Cup teams score more than their chances deserve? Where on the pitch do they over- and under-perform — and what should a coach do about it? ScoringZone answers this with a custom Expected Goals (xG) model and zone-level residual analysis.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+> 🔗 **Live demo:** _Vercel deploy in progress — URL landing here shortly_
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Real data, real model
 
-## Expanding the ESLint configuration
+| | |
+|---|---|
+| **Data source** | [StatsBomb Open Data](https://github.com/statsbomb/open-data) — FIFA World Cup 2022 |
+| **Scale** | 877 shots · 40 matches · 32 nations · 341 players |
+| **Model** | XGBoost xG classifier, 8 event-level features |
+| **Validation** | Match-level train/test split · Platt-scaling calibration |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Every number in the UI is computed from event-level match data. No synthetic statistics.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Model evaluation — honest comparison vs. StatsBomb's production xG
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+| Model | AUC ↑ | Log loss ↓ | Brier ↓ | ECE ↓ |
+|---|---|---|---|---|
+| Distance + angle baseline | 0.657 | — | — | — |
+| **This project (XGBoost + Platt)** | **0.702** | 0.306 | 0.078 | 0.067 |
+| StatsBomb production model | 0.728 | 0.223 | 0.057 | 0.038 |
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+An open-features model landing within 0.026 AUC of StatsBomb's production xG.
+Features: shot distance & angle, defenders in the shooting cone, nearest-defender distance, goalkeeper positioning, body part, play pattern, under-pressure flag. Penalties overridden at 0.76 (league-average conversion).
+
+## Features
+
+- **Zone heatmap** — 18-zone pitch grid; green = scoring above xG, red = below
+- **Auto-generated insights** — rule-based strengths, weaknesses, and tactical recommendations derived from zone residuals
+- **Form trends** — goals vs. xG across each team's last 5 matches
+- **Team comparison** — side-by-side heatmaps with head-to-head analysis
+- **Scout report export** — downloadable `.txt` report per nation
+- **Shot maps** — per-player shot placement for each team's top shooters
+- **Spoiler-free mode** — hides scores for viewers still catching up on matches
+
+## Screenshots
+
+<!-- TODO after deploy: dashboard, compare page, scout report -->
+_Coming with the live deployment._
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A["StatsBomb Open Data<br/>(event-level JSON)"] --> B["Python pipeline<br/>feature engineering · XGBoost · calibration"]
+    B --> C["Precomputed JSON<br/>nations · zones · shots · matches · metadata"]
+    C --> D["React SPA<br/>Vite · TypeScript · Tailwind · Recharts"]
+    D --> E["Static deploy<br/>(Vercel)"]
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+All analytics are precomputed offline; the site ships as a fully static SPA — fast, free to host, nothing to break at runtime.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+**Stack:** React 19 · TypeScript · Vite 7 · Tailwind CSS · Recharts · React Router
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Honest limitations
+
+- A 40-match tournament is a **small sample** — zone residuals are descriptive (what happened), not predictive (what will happen).
+- Insights are **deterministic rules over real numbers**, not an LLM. AI explanations arrive in a later stage, and they will be evidence-grounded when they do.
+- The **training pipeline lives outside this repo** today; publishing it — data pull, features, model, evaluation notebook with calibration curve and SHAP analysis — is Stage 2.
+- **One competition** today. The roadmap fixes that.
+
+## Roadmap
+
+- [x] **Stage 0** — Ship: static SPA deployed, honest README
+- [ ] **Stage 1** — Database + API, with `competition_id` / `season_id` baked into the schema from day one
+- [ ] **Stage 2** — Publish the full training pipeline: data pull → features → model → evaluation notebook (calibration curve, SHAP, feature importance)
+- [ ] **Stage 3** — More competitions with real event data (Euros, Women's World Cup, La Liga) + competition selector
+- [ ] **Stage 4** — Evidence-grounded AI explanations; live data where legally and practically feasible
+
+**Guiding principle:** future-proof what is expensive to retrofit (schema keys, stable IDs, provider abstraction); build features only when real data exists to power them.
+
+## Glossary
+
+- **xG (Expected Goals)** — the probability a shot becomes a goal, judged from the situation (distance, angle, pressure, …) rather than the outcome.
+- **Residual (Goals − xG)** — finishing efficiency. Positive means a team scores chances the model expects to be missed; negative means chances are being wasted.
+- **ECE (Expected Calibration Error)** — how much the model's predicted probabilities can be trusted at face value.
+
+## Run locally
+
+```bash
+git clone https://github.com/Yathin519/xg-scoring-zone.git
+cd xg-scoring-zone
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build → dist/
 ```
+
+## Data attribution
+
+Match and event data from [StatsBomb Open Data](https://github.com/statsbomb/open-data), used under their open-data license. This project is not affiliated with StatsBomb.
