@@ -55,8 +55,9 @@ export const predictionService = {
     await predictionService.applyAutoLockIfNeeded(prediction)
 
     // Re-fetch state after potential lock
-    const current = await db.prediction.findUnique({ where: { id: predictionId } })!
-    if (current!.state !== 'DRAFT') throw new Error('Prediction is locked')
+    const current = await db.prediction.findUnique({ where: { id: predictionId } })
+    if (!current) throw new Error('Prediction not found')
+    if (current.state !== 'DRAFT') throw new Error('Prediction is locked')
 
     const payload = { homeGoals, awayGoals }
     const hash = generatePredictionHash(payload, HASH_SECRET)

@@ -25,7 +25,7 @@ export const api = {
     register: (body: { email: string; username: string; password: string }) =>
       request<{ token: string; user: { id: string; email: string; username: string } }>('/api/auth/register', { method: 'POST', body: JSON.stringify(body) }),
     login: (body: { email: string; password: string }) =>
-      request<{ token: string }>('/api/auth/login', { method: 'POST', body: JSON.stringify(body) }),
+      request<{ token: string; user: { id: string; email: string; username: string } }>('/api/auth/login', { method: 'POST', body: JSON.stringify(body) }),
     me: () => request<{ id: string; email: string; username: string }>('/api/auth/me'),
   },
   matches: {
@@ -35,6 +35,8 @@ export const api = {
   predictions: {
     create: (body: { match_id: string; prediction_payload: PredictionPayload }) =>
       request<{ id: string; state: string; prediction_hash: string }>('/api/predictions', { method: 'POST', body: JSON.stringify(body) }),
+    update: (id: string, body: { prediction_payload: PredictionPayload }) =>
+      request<{ state: string; prediction_hash: string }>(`/api/predictions/${id}`, { method: 'PATCH', body: JSON.stringify(body) }),
     list: () => request<PredictionWithMatch[]>('/api/predictions'),
     get: (id: string) => request<PredictionWithMatch>(`/api/predictions/${id}`),
     reveal: (id: string) => request<RevealResult>(`/api/predictions/${id}/reveal`, { method: 'POST' }),

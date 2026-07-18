@@ -1,0 +1,84 @@
+{
+  "squads": {
+    "Argentina": {
+      "players": ["Lionel Messi", "Ángel Di María", "Nicolás Otamendi", "Gonzalo Montiel", "Cristian Romero", "Lisandro Martínez", "Julián Álvarez", "Alexis Mac Allister", "Enzo Fernández", "Rodrigo De Paul", "Lautaro Martínez", "Alejandro Garnacho"],
+      "keepers": ["Emiliano Martínez", "Juan Musso", "Franco Armani"]
+    },
+    "France": {
+      "players": ["Kylian Mbappé", "Aurélien Tchouaméni", "N'Golo Kanté", "Antonio Rudiger", "Jules Koundé", "Raphaël Varane", "Benjamin Pavard", "Theo Hernández", "Dani Carvajal", "Moussa Diaby", "David Alaba", "Grégory Vignal"],
+      "keepers": ["Hugo Lloris", "Alphonse Areola", "Steve Mandanda"]
+    },
+    "Germany": {
+      "players": ["Manuel Neuer", "Serge Gnabry", "Jamal Musiala", "Antonio Rudiger", "Niklas Süle", "Mats Hummels", "Joshua Kimmich", "İlkay Gündoğan", "Leroy Sané", "Florian Wirtz", "Lena Videkull", "Kai Havertz"],
+      "keepers": ["Manuel Neuer", "Oliver Baumann", "Bernd Leno"]
+    },
+    "Brazil": {
+      "players": ["Neymar Jr", "Vinícius Júnior", "Rodrygo", "Lucas Paquetá", "Casemiro", "Fabinho", "Fred", "Eder Militão", "Thiago Silva", "Marquinhos", "Alex Sandro", "Danilo"],
+      "keepers": ["Alisson Becker", "Ederson", "Neto"]
+    },
+    "England": {
+      "players": ["Harry Kane", "James Maddison", "Declan Rice", "Jude Bellingham", "Harry Winks", "Kyle Walker", "John Stones", "Luke Shaw", "Bukayo Saka", "Phil Foden", "Jack Grealish", "Dominic Solanke"],
+      "keepers": ["Jordan Pickford", "Aaron Ramsdale", "Dean Henderson"]
+    },
+    "Spain": {
+      "players": ["Sergio Busquets", "Pedri", "Gavi", "Carlos Soler", "Ferran Torres", "Álvaro Morata", "Pablo Sarabia", "Jordi Alba", "Sergio Reguilón", "Pau Torres", "Eric García", "Íñigo Martínez"],
+      "keepers": ["Unai Simón", "David de Gea", "Kepa Arrizabalaga"]
+    },
+    "Netherlands": {
+      "players": ["Virgil van Dijk", "Denzel Dumfries", "Nico Schlotterbeck", "Memphis Depay", "Frenkie de Jong", "Xavi Simons", "Sergiño Dest", "Cody Gakpo", "Matthijs de Ligt", "Daley Blind", "Steven Bergwijn", "Steven Berghuis"],
+      "keepers": ["Remko Pasveer", "Mark Flekken", "Justin Bijlow"]
+    },
+    "Belgium": {
+      "players": ["Kevin De Bruyne", "Eden Hazard", "Thorgan Hazard", "Axel Witsel", "Youri Tielemans", "Romelu Lukaku", "Michy Batshuayi", "Jan Vertonghen", "Toby Alderweireld", "Dedryck Boyata", "Thomas Meunier", "Zeno Debast"],
+      "keepers": ["Thibaut Courtois", "Simon Mignolet", "Koen Casteels"]
+    },
+    "Portugal": {
+      "players": ["Cristiano Ronaldo", "Bruno Fernandes", "Bernardo Silva", "João Félix", "Diogo Jota", "Nuno Mendes", "João Cancelo", "Rúben Dias", "Nuno Ferreira", "Pepe", "Rafael Leão", "Gonçalo Inácio"],
+      "keepers": ["Rui Patrício", "José Sá", "Eduardo Pereira"]
+    },
+    "Mexico": {
+      "players": ["Hirving Lozano", "Raúl Jiménez", "Alexis Vega", "Edson Álvarez", "Carlos Rodríguez", "Hector Herrera", "Guillermo Ochoa", "Jorge Sánchez", "Néstor Araujo", "Julián Araujo", "Iván Morales", "Julio Gómez"],
+      "keepers": ["Guillermo Ochoa", "Alfredo Talavera", "Luis Malagón"]
+    },
+    "United States": {
+      "players": ["Gio Reyna", "Weston McKennie", "Sergiño Dest", "Folarin Balogun", "Tyler Adams", "Joe Scally", "Chris Richards", "Antonee Robinson", "Geoff Cameron", "Lennon Ledochowski", "Matt Turner", "Cristian Roldan"],
+      "keepers": ["Matt Turner", "Ethan Horvath", "Sean Johnson"]
+    },
+    "Canada": {
+      "players": ["Alphonso Davies", "Cyle Larin", "Jonathan David", "Ismaël Koné", "Athanasios Rantos", "Kamal Miller", "Steven Vitória", "Richie Laryea", "Sam Adekugbe", "Tyrell Deveall", "Tajon Buchanan", "Iké Ugbo"],
+      "keepers": ["Milan Borjan", "Maxime Crépeau", "Dayne St. Clair"]
+    },
+    "Senegal": {
+      "players": ["Sadio Mané", "Ismaïla Sarr", "Pape Matar Sarr", "Cheikhou Kouyaté", "Saliou Ciss", "Boubou Soumaré", "Kalidou Koulibaly", "Abdou Diallo", "Saliou Ciss", "Édouard Mendy", "Moussa Wagué", "Youssouf Sabaly"],
+      "keepers": ["Édouard Mendy", "Lamine Ndiaye", "Mory Diaw"]
+    },
+    "Uruguay": {
+      "players": ["Luis Suárez", "Edinson Cavani", "Federico Valverde", "Giorgian de Arrascaeta", "Lucas Torreira", "Diego Godín", "José María Jiménez", "Mathías Olivera", "Diego Cáceres", "Ronald Araújo", "Guillermo Varela", "Matías Viña"],
+      "keepers": ["Fernando Muslera", "Sergio Rochet", "Campana"]
+    },
+    "Italy": {
+      "players": ["Andrea Pirlo", "Marco Verratti", "Jorginho", "Leonardo Bonucci", "Giorgio Chiellini", "Alessandro Bastoni", "Matteo Darmian", "Giovanni Di Lorenzo", "Alex Sandro", "Ciro Immobile", "Insigne", "Barella"],
+      "keepers": ["Gianluigi Donnarumma", "Alex Meret", "Guglielmo Vicario"]
+    },
+    "Australia": {
+      "players": ["Aaron Mooy", "Jason Davidson", "Trent Sainsbury", "Harry Souttar", "Matt Ryan", "Aziz Behich", "Kenny Dougall", "Mitchell Duke", "Adam Taggart", "Craig Goodwin", "Awer Mabil", "Denis Genreau"],
+      "keepers": ["Matt Ryan", "Andrew Redmayne", "Danny Vukovic"]
+    },
+    "Japan": {
+      "players": ["Takehiro Tomiyasu", "Yuto Nagatomo", "Miki Yoshida", "Maya Yoshida", "Shinji Kagawa", "Yosuke Ideguchi", "Reo Hatate", "Kaoru Mitoma", "Takumi Minamino", "Hirving Lozano", "Daichi Kamada", "Ayoze Pérez"],
+      "keepers": ["Shuichi Gonda", "Eiji Kawashima", "Yohei Omae"]
+    },
+    "South Korea": {
+      "players": ["Son Heung-min", "Lee Kang-in", "Kim Min-jae", "Kim Tae-hwan", "Ko Seung-beom", "Hwang In-beom", "Paik Seung-ho", "Jang Kyou", "Shim Sang-min", "Yoon Young-sung", "Kwon Chang-hoon", "Bae Sung-jae"],
+      "keepers": ["Jo Hyeon-woo", "Song Bum-keun", "Lee Gwang-yeon"]
+    },
+    "Colombia": {
+      "players": ["James Rodríguez", "Rádamel Falcao", "Duván Zapata", "Juan Cuadrado", "Wilmar Barrios", "Daniel Muñoz", "Carlos Cuesta", "Andrés Lille", "Santiago Arias", "Harold Preciado", "Andrés Guardado", "Fredy Montero"],
+      "keepers": ["David Ospina", "Camilo Vargas", "Álvaro Montero"]
+    },
+    "Ecuador": {
+      "players": ["Enner Valencia", "Christian Nóboa", "José Cevallos", "Moisés Caicedo", "Alexander Dominguez", "Pervis Estupiñán", "Carlos Gruezo", "Cristian Ramírez", "Richard Schroeder", "Steven Vera", "Jeremy Sarmiento", "Marlon López"],
+      "keepers": ["Alexander Dominguez", "Pedro Ortiz", "Diego Dominguez"]
+    }
+  }
+}

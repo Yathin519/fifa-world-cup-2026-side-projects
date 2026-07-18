@@ -189,14 +189,14 @@ func loginHandler(c *gin.Context) {
 		return
 	}
 
-	var id, passHash string
-	err := db.QueryRow(`SELECT id, password_hash FROM users WHERE email = $1`, strings.ToLower(req.Email)).Scan(&id, &passHash)
+	var id, passHash, username string
+	err := db.QueryRow(`SELECT id, password_hash, username FROM users WHERE email = $1`, strings.ToLower(req.Email)).Scan(&id, &passHash, &username)
 	if err != nil || bcrypt.CompareHashAndPassword([]byte(passHash), []byte(req.Password)) != nil {
 		c.JSON(401, gin.H{"error": "Invalid credentials"})
 		return
 	}
 
-	c.JSON(200, gin.H{"token": makeToken(id)})
+	c.JSON(200, gin.H{"token": makeToken(id), "user": gin.H{"id": id, "email": strings.ToLower(req.Email), "username": username}})
 }
 
 func getMeHandler(c *gin.Context) {
@@ -443,6 +443,15 @@ func updatePredictionHandler(c *gin.Context) {
 	}
 	if state != "DRAFT" {
 		c.JSON(409, gin.H{"error": "PREDICTION_LOCKED"})
+		return
+	}
+
+	// Reject edits once kickoff has passed, even if the lock job has not run yet.
+	var kickoffAt time.Time
+	if err := db.QueryRow(
+		`SELECT m.kickoff_at FROM matches m JOIN predictions p ON p.match_id = m.id WHERE p.id=$1`, id,
+	).Scan(&kickoffAt); err == nil && time.Now().After(kickoffAt) {
+		c.JSON(409, gin.H{"error": "PREDICTION_LOCKED: kickoff has already occurred"})
 		return
 	}
 
