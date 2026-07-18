@@ -10,3 +10,5 @@ __pycache__/
 raw_shots.csv
 shots_features.csv
 archive/
+ml/.cache/
+ml/.venv/

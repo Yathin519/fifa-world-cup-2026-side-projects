@@ -1,0 +1,23 @@
+{
+  "competition_key": "premier-league-2015-2016",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "country": "England",
+  "provider": "statsbomb",
+  "capabilities": [
+    "benchmark_xg",
+    "fixtures",
+    "freeze_frames",
+    "lineups",
+    "results",
+    "shot_events"
+  ],
+  "n_matches": 380,
+  "n_shots": 9817,
+  "n_teams": 20,
+  "n_players": 456,
+  "n_goals": 914,
+  "freeze_frame_coverage": 1.0,
+  "benchmark_xg_coverage": 1.0,
+  "failed_matches": []
+}

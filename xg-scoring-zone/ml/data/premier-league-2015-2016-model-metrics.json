@@ -1,0 +1,48 @@
+{
+  "competition_key": "premier-league-2015-2016",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "provider": "statsbomb",
+  "n_shots": 9817,
+  "n_train_shots": 7811,
+  "n_test_shots": 2006,
+  "n_train_matches": 304,
+  "n_test_matches": 76,
+  "split": "match_level_groupshufflesplit",
+  "calibration": "sigmoid_platt_cv5",
+  "model": "xgboost",
+  "features": [
+    "distance",
+    "angle",
+    "n_defenders_in_cone",
+    "nearest_defender_dist",
+    "gk_distance_to_goal",
+    "under_pressure",
+    "body_part",
+    "play_pattern"
+  ],
+  "penalties": "excluded from training",
+  "results": [
+    {
+      "model": "this_model",
+      "auc": 0.7579,
+      "logloss": 0.2839,
+      "brier": 0.08,
+      "ece": 0.0118
+    },
+    {
+      "model": "distance_baseline",
+      "auc": 0.7145,
+      "logloss": 0.293,
+      "brier": 0.083,
+      "ece": 0.0185
+    },
+    {
+      "model": "statsbomb_benchmark",
+      "auc": 0.7884,
+      "logloss": 0.2651,
+      "brier": 0.0745,
+      "ece": 0.0102
+    }
+  ]
+}
