@@ -9,3 +9,4 @@ __pycache__/
 *.joblib
 raw_shots.csv
 shots_features.csv
+archive/

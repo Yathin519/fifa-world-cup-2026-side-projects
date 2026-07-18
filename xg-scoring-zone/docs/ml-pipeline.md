@@ -79,7 +79,7 @@ This is deliberate and consistent with the xG focus — the app analyses open-pl
 
 | Line | Status | What it is |
 |---|---|---|
-| `project/` (v1) | **Deprecated — synthetic** | Claimed 45k Understat shots; its summary lists fabricated players ("Thomas Benzema", "Heung-min Jesus"). None of its output feeds the app. Kept only as history; scheduled for removal from the public repo. |
+| v1 (removed) | **Deprecated — synthetic** | Claimed 45k Understat shots; its summary listed fabricated players ("Thomas Benzema", "Heung-min Jesus"). None of its output feeds the app. Removed from the public repository on 2026-07-18 and archived privately. |
 | `k26/`, `k4/` | Experimental side-lines | k26: LightGBM + isotonic on 1,535 shots (AUC 0.779 ± 0.019, 5-fold) with its own calibration/SHAP plots; k4: spatial-CNN experiments. **Their artifacts do not describe the shipped model.** |
 | `project-v2/` | **Shipped** | The rebuild "using ONLY real data" documented on this page. Its `data/model_metadata.json` matches the app's `metadata.json` exactly. |
 
@@ -93,6 +93,15 @@ python src/pull_data.py        # StatsBomb pull with caching/checkpoints
 Dependencies: `requests, pandas, numpy, scikit-learn, xgboost, matplotlib`.
 
 **Known gap:** the training/evaluation script was not preserved in `project-v2/src/` (only the pull scripts survive). Recreating it as a committed, reproducible notebook — regenerating the calibration curve and SHAP analysis *for the shipped model* — is Stage 2 of the [roadmap](../app/README.md#roadmap).
+
+## Current limitations
+
+- Trained on the freely available StatsBomb Open Data subset only — 40 of 64 WC2022 matches; richer or newer competitions sit behind commercial licenses.
+- The 153-shot test set makes every metric high-variance; treat the comparison table as indicative, not definitive.
+- Calibration is the model's weak point: the distance-only baseline is better calibrated (log-loss, Brier, ECE); this model wins on discrimination (AUC) only.
+- Penalties are excluded from training and from scoreline reconstruction (flat 0.76 override in aggregates); own goals never appear in shot data.
+- This is a shot-quality model, not a possession-value model — no xThreat, no post-shot xG, no pass valuation.
+- The training/evaluation script for the shipped model was not preserved; until Stage 2 recreates it as a committed notebook, the recorded metrics are reproducible in principle but not by a single command.
 
 ## Already-scaffolded extensions
 
