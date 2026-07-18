@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import { getNationByCode, getZonesForNation } from '@/lib/data';
+import { getNationByCode, getZonesForNation, nations } from '@/lib/data';
 import { generateInsights } from '@/lib/insights';
 import { getFlagEmoji } from '@/lib/flags';
 import Pitch from '@/components/Pitch';
 import ZoneGrid from '@/components/ZoneGrid';
 
 export default function Compare() {
-  const [team1Code, setTeam1Code] = useState<string>('ENG');
-  const [team2Code, setTeam2Code] = useState<string>('ESP');
+  const [team1Code, setTeam1Code] = useState<string>(nations[0]?.code ?? '');
+  const [team2Code, setTeam2Code] = useState<string>(nations[nations.length - 1]?.code ?? '');
 
   const nation1 = getNationByCode(team1Code);
   const nation2 = getNationByCode(team2Code);
@@ -40,9 +40,9 @@ export default function Compare() {
           onChange={e => setTeam1Code(e.target.value)}
           className="bg-[#14141f] border border-white/10 rounded-md px-4 py-2 text-[#f1f5f9] focus:outline-none focus:ring-2 focus:ring-[#3b82f6]"
         >
-          {['ENG', 'ESP', 'FRA', 'GER', 'ITA', 'NED', 'BRA', 'ARG'].map(code => (
-            <option key={code} value={code}>
-              {getNationByCode(code)?.name || code}
+          {nations.map(n => (
+            <option key={n.code} value={n.code}>
+              {n.name}
             </option>
           ))}
         </select>
@@ -51,9 +51,9 @@ export default function Compare() {
           onChange={e => setTeam2Code(e.target.value)}
           className="bg-[#14141f] border border-white/10 rounded-md px-4 py-2 text-[#f1f5f9] focus:outline-none focus:ring-2 focus:ring-[#3b82f6]"
         >
-          {['ENG', 'ESP', 'FRA', 'GER', 'ITA', 'NED', 'BRA', 'ARG'].map(code => (
-            <option key={code} value={code}>
-              {getNationByCode(code)?.name || code}
+          {nations.map(n => (
+            <option key={n.code} value={n.code}>
+              {n.name}
             </option>
           ))}
         </select>
