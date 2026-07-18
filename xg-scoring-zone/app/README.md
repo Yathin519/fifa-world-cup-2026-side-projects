@@ -13,7 +13,7 @@ Which World Cup teams score more than their chances deserve? Where on the pitch 
 | | |
 |---|---|
 | **Data source** | [StatsBomb Open Data](https://github.com/statsbomb/open-data) — FIFA World Cup 2022 |
-| **Scale** | 877 shots · 40 matches · 32 nations · 341 players |
+| **Scale** | 877 shots (penalties excluded) · 40 matches · 32 nations · 341 players |
 | **Model** | XGBoost xG classifier, 8 event-level features |
 | **Validation** | Match-level train/test split · Platt-scaling calibration |
 
@@ -23,12 +23,14 @@ Every number in the UI is computed from event-level match data. No synthetic sta
 
 | Model | AUC ↑ | Log loss ↓ | Brier ↓ | ECE ↓ |
 |---|---|---|---|---|
-| Distance + angle baseline | 0.657 | — | — | — |
+| Distance-only baseline | 0.657 | 0.251 | 0.065 | 0.046 |
 | **This project (XGBoost + Platt)** | **0.702** | 0.306 | 0.078 | 0.067 |
 | StatsBomb production model | 0.728 | 0.223 | 0.057 | 0.038 |
 
 An open-features model landing within 0.026 AUC of StatsBomb's production xG.
 Features: shot distance & angle, defenders in the shooting cone, nearest-defender distance, goalkeeper positioning, body part, play pattern, under-pressure flag. Penalties overridden at 0.76 (league-average conversion).
+
+The simple baseline is better *calibrated* (it wins on log-loss/Brier/ECE); this model's edge is *discrimination* (AUC). Full honest analysis, lineage, and reproduction notes: **[docs/ml-pipeline.md](../docs/ml-pipeline.md)**.
 
 ## Features
 
@@ -62,6 +64,7 @@ All analytics are precomputed offline; the site ships as a fully static SPA — 
 ## Honest limitations
 
 - A 40-match tournament is a **small sample** — zone residuals are descriptive (what happened), not predictive (what will happen).
+- Match scores are **reconstructed from shot events** — penalties and own goals are excluded, so the final shows 2–1 rather than the official 3–3. Deliberate, and documented in the [pipeline doc](../docs/ml-pipeline.md).
 - Insights are **deterministic rules over real numbers**, not an LLM. AI explanations arrive in a later stage, and they will be evidence-grounded when they do.
 - The **training pipeline lives outside this repo** today; publishing it — data pull, features, model, evaluation notebook with calibration curve and SHAP analysis — is Stage 2.
 - **One competition** today. The roadmap fixes that.

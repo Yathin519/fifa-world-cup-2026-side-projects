@@ -66,6 +66,7 @@ export default function Matches() {
       {/* Match count */}
       <div className="text-sm text-[#94a3b8] mb-4">
         Showing {filteredMatches.length} match{filteredMatches.length !== 1 ? 'es' : ''}
+        <span className="text-[#6b7280]"> · scores from shot events — penalties & own goals excluded</span>
       </div>
 
       {/* Match grid */}
