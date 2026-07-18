@@ -73,7 +73,8 @@ class PredictRequest(BaseModel):
     tournament: str
     round: str
     is_sudden_death: bool = False
-    pressure_index: float = Field(default=0.3, ge=0.0, le=1.0)
+    # Accept both 0-1 (API convention) and 0-10 (frontend slider scale)
+    pressure_index: float = Field(default=0.3, ge=0.0, le=10.0)
     score_diff_before_kick: int = Field(default=0, ge=-5, le=5)
     kick_number: int = Field(default=1, ge=1, le=20)
     # Optional pressure cascade params
@@ -207,7 +208,8 @@ def build_feature_row(req: PredictRequest) -> pd.DataFrame:
         "tournament": _safe_encode("tournament", req.tournament),
         "round": _safe_encode("round", req.round),
         "is_sudden_death": int(req.is_sudden_death),
-        "pressure_index": float(req.pressure_index),
+        # Model was trained on 0-1; frontend slider sends 0-10, so normalize
+        "pressure_index": float(req.pressure_index) / 10.0 if req.pressure_index > 1.0 else float(req.pressure_index),
         "score_diff_before": int(req.score_diff_before_kick),
         "kick_number": int(req.kick_number),
         "prev_kick_outcome": _safe_encode("prev_kick_outcome", prev_outcome),
@@ -811,11 +813,28 @@ async def shootout_stream(shootout_id: str):
 
 
 # ---------------------------------------------------------------------------
-# Static frontend (served only when dist/ exists — skipped in API-only mode)
+# API health endpoint (before static mount, so it's not caught by SPA routing)
+# ---------------------------------------------------------------------------
+@app.get("/api/health")
+async def health_for_spa():
+    """Health check for frontend."""
+    return {
+        "status": "ok",
+        "model_version": model_version,
+        "data_source": data_source,
+        "real_kick_count": real_kick_count,
+        "synthetic_kick_count": synthetic_kick_count,
+        "calibrated": calibrated,
+        "baseline_rate": baseline_rate,
+    }
+
+# ---------------------------------------------------------------------------
+# Static frontend (served AFTER all /api routes, so API calls take precedence)
 # ---------------------------------------------------------------------------
 _FRONTEND_DIR = API_DIR / ".." / "frontend" / "dist"
 if _FRONTEND_DIR.exists():
     from fastapi.staticfiles import StaticFiles
+    # Mount at "/" but this only serves non-API routes due to route precedence
     app.mount("/", StaticFiles(directory=str(_FRONTEND_DIR), html=True), name="static")
 
 # ---------------------------------------------------------------------------

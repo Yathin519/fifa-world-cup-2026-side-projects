@@ -14,7 +14,8 @@ A machine learning system predicting penalty shot placement and goalkeeper dive 
 
 Demonstrates an end-to-end ML pipeline: synthetic data generation, LightGBM ensemble training, isotonic calibration, SHAP explainability, and FastAPI deployment.
 
-> **Live demo:** *(Railway URL — add after deployment)*
+> **Live demo:** https://yathin519-penalty-shootout-predictor.hf.space
+> (hosted on Hugging Face Spaces — free tier, may take ~30s to wake from sleep)
 
 ---
 

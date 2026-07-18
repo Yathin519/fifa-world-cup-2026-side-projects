@@ -9,5 +9,16 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Patch fetch to rewrite hardcoded API domain to relative paths
+      const originalFetch = window.fetch;
+      window.fetch = function(...args) {
+        let [resource, config] = args;
+        if (typeof resource === 'string') {
+          resource = resource.replace(/https?:\/\/[^/]+\/api\//, '/api/');
+        }
+        return originalFetch(resource, config);
+      };
+    </script>
   </body>
 </html>

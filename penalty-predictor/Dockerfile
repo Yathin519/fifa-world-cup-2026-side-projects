@@ -1,8 +1,8 @@
-FROM python:3.12-slim
+FROM python:3.12
 
 WORKDIR /app
 
-# Install dependencies in a separate layer for caching
+# Install Python dependencies
 COPY api/requirements.txt ./api/requirements.txt
 RUN pip install --no-cache-dir -r api/requirements.txt
 
@@ -11,7 +11,6 @@ COPY api/           ./api/
 COPY models/        ./models/
 COPY frontend/dist/ ./frontend/dist/
 
-# HF Spaces uses 7860; Railway/local use 8000 — $PORT handles both
 EXPOSE 7860
 
 WORKDIR /app/api
